@@ -1,0 +1,73 @@
+---
+import ContactCTA from "../components/ContactCTA.astro";
+import Hero from "../components/Hero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { name, volunteerChronological } from "../variables";
+import { period } from "../utils";
+---
+
+<BaseLayout
+    title={`Volunteer | ${name}`}
+    description={`Volunteer work for ${name}`}
+>
+    <div class="stack gap-20">
+        <main class="wrapper stack gap-8">
+            <Hero
+                title="Volunteer"
+                tagline="Volunteer roles and leadership activities in reverse chronological order."
+                align="start"
+            />
+
+            <section class="stack gap-4">
+                {
+                    volunteerChronological.map((entry) => (
+                        <article class="card stack gap-2">
+                            <h2>{entry.position}</h2>
+                            <p class="meta">{entry.organization}</p>
+                            <p class="meta">
+                                {period(entry.startDate, entry.endDate)}
+                            </p>
+                            <p>{entry.summary}</p>
+                            {entry.highlights?.length > 0 && (
+                                <ul>
+                                    {entry.highlights.map((highlight) => (
+                                        <li>{highlight}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            {entry.url && (
+                                <p>
+                                    <a href={entry.url}>Organization Site</a>
+                                </p>
+                            )}
+                        </article>
+                    ))
+                }
+            </section>
+        </main>
+        <ContactCTA />
+    </div>
+</BaseLayout>
+
+<style>
+    .card {
+        padding: 1.25rem;
+        border: 1px solid var(--gray-800);
+        border-radius: 1rem;
+        background: var(--gradient-subtle);
+    }
+
+    .card h2 {
+        font-size: var(--text-xl);
+    }
+
+    .meta {
+        color: var(--gray-400);
+        font-size: var(--text-sm);
+    }
+
+    ul {
+        padding-left: 1rem;
+        color: var(--gray-200);
+    }
+</style>

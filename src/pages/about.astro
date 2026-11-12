@@ -1,0 +1,191 @@
+---
+import ContactCTA from "../components/ContactCTA.astro";
+import Hero from "../components/Hero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+	awardsChronological,
+	basics,
+	educationChronological,
+	name,
+	projectsChronological,
+	publicationsChronological,
+	volunteerChronological,
+	workChronological,
+} from "../variables";
+import { period } from "../utils";
+---
+
+<BaseLayout title={`About | ${name}`} description={basics.summary}>
+	<div class="stack gap-20">
+		<main class="wrapper about">
+			<Hero
+				title="About"
+				tagline="An overview of my background in frontend engineering, research, and product-focused software development."
+			>
+				<img
+					width="1553"
+					height="873"
+					src="/assets/at-work.jpg"
+					alt={`${name} at work with a colleague`}
+				/>
+			</Hero>
+
+			<section>
+				<h2 class="section-title">Background</h2>
+				<div class="content">
+					<p>{basics.summary}</p>
+					<p>
+						Based in {basics.location.address}, I focus on building
+						reliable, accessible, and research-informed digital
+						tools that help teams move from ideas to decisions
+						quickly.
+					</p>
+				</div>
+			</section>
+			<section>
+				<h2 class="section-title">Experience</h2>
+				<div class="content stack gap-4">
+					{
+						workChronological.map((job) => (
+							<article class="timeline-item">
+								<header>
+									<h3>{job.position}</h3>
+									<p class="meta">
+										{job.company} • {job.location}
+									</p>
+									<p class="meta">
+										{period(job.startDate, job.endDate)}
+									</p>
+								</header>
+							</article>
+						))
+					}
+				</div>
+			</section>
+			<section>
+				<h2 class="section-title">Education</h2>
+				<div class="content">
+					{
+						educationChronological.map((item) => (
+							<article class="timeline-item">
+								<h3>
+									{item.studyType} • {item.area}
+								</h3>
+								<p class="meta">
+									{item.institution} • {item.location}
+								</p>
+								<p class="meta">
+									{period(item.startDate, item.endDate)}
+								</p>
+							</article>
+						))
+					}
+				</div>
+			</section>
+			<section>
+				<h2 class="section-title">Resume Sections</h2>
+				<div class="content links">
+					<a href="/projects/"
+						>Projects ({projectsChronological.length})</a
+					>
+					<a href="/volunteer/"
+						>Volunteer ({volunteerChronological.length})</a
+					>
+					<a href="/publications/"
+						>Publications ({publicationsChronological.length})</a
+					>
+					<a href="/awards/">Awards ({awardsChronological.length})</a>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+	.about {
+		display: flex;
+		flex-direction: column;
+		gap: 3.5rem;
+	}
+
+	img {
+		margin-top: 1.5rem;
+		border-radius: 1.5rem;
+		box-shadow: var(--shadow-md);
+	}
+
+	section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		color: var(--gray-200);
+	}
+
+	.section-title {
+		grid-column-start: 1;
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+	}
+
+	.content {
+		grid-column: 2 / 4;
+	}
+
+	.timeline-item {
+		padding-bottom: 1rem;
+		border-bottom: 1px solid var(--gray-800);
+	}
+
+	.timeline-item h3 {
+		font-size: var(--text-lg);
+		margin-bottom: 0.35rem;
+	}
+
+	.meta {
+		color: var(--gray-400);
+		font-size: var(--text-sm);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.links a {
+		padding: 0.5rem 1rem;
+		border: 1px solid var(--gray-700);
+		border-radius: 999rem;
+		text-decoration: none;
+		color: var(--gray-100);
+	}
+
+	.content :global(a) {
+		text-decoration: 1px solid underline transparent;
+		text-underline-offset: 0.25em;
+		transition: text-decoration-color var(--theme-transition);
+	}
+
+	.content :global(a:hover),
+	.content :global(a:focus) {
+		text-decoration-color: currentColor;
+	}
+
+	@media (min-width: 50em) {
+		.about {
+			display: grid;
+			grid-template-columns: 1fr 60% 1fr;
+		}
+
+		.about > :global(:first-child) {
+			grid-column-start: 2;
+		}
+
+		section {
+			display: contents;
+			font-size: var(--text-lg);
+		}
+	}
+</style>

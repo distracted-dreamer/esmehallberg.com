@@ -1,0 +1,84 @@
+---
+import ContactCTA from "../components/ContactCTA.astro";
+import Hero from "../components/Hero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { name, projectsChronological } from "../variables";
+import { period } from "../utils";
+---
+
+<BaseLayout
+    title={`Projects | ${name}`}
+    description={`Project portfolio for ${name}`}
+>
+    <div class="stack gap-20">
+        <main class="wrapper stack gap-8">
+            <Hero
+                title="Projects"
+                tagline="Selected projects from my JSON Resume, shown in reverse chronological order."
+                align="start"
+            />
+
+            <section class="stack gap-4">
+                {
+                    projectsChronological.map((project) => (
+                        <article class="card stack gap-2">
+                            <header class="stack gap-2">
+                                <h2>{project.name}</h2>
+                                <p class="meta">
+                                    {period(project.startDate, project.endDate)}
+                                </p>
+                                {project.entity && (
+                                    <p class="meta">
+                                        {project.entity} • {project.type}
+                                    </p>
+                                )}
+                                <p>{project.description}</p>
+                            </header>
+                            {project.highlights?.length > 0 && (
+                                <ul>
+                                    {project.highlights.map((highlight) => (
+                                        <li>{highlight}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            {project.keywords?.length > 0 && (
+                                <p class="meta">
+                                    {project.keywords.join(" • ")}
+                                </p>
+                            )}
+                            {project.url && (
+                                <p>
+                                    <a href={project.url}>View Project</a>
+                                </p>
+                            )}
+                        </article>
+                    ))
+                }
+            </section>
+        </main>
+        <ContactCTA />
+    </div>
+</BaseLayout>
+
+<style>
+    .card {
+        padding: 1.25rem;
+        border: 1px solid var(--gray-800);
+        border-radius: 1rem;
+        background: var(--gradient-subtle);
+    }
+
+    .card h2 {
+        font-size: var(--text-xl);
+    }
+
+    .meta {
+        color: var(--gray-400);
+        font-size: var(--text-sm);
+    }
+
+    ul {
+        padding-left: 1rem;
+        color: var(--gray-200);
+    }
+</style>

@@ -1,0 +1,54 @@
+---
+import ContactCTA from "../components/ContactCTA.astro";
+import Hero from "../components/Hero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { awardsChronological, name } from "../variables";
+import { prettyDate } from "../utils";
+---
+
+<BaseLayout
+    title={`Awards | ${name}`}
+    description={`Awards and recognition for ${name}`}
+>
+    <div class="stack gap-20">
+        <main class="wrapper stack gap-8">
+            <Hero
+                title="Awards"
+                tagline="Recognitions and honors in reverse chronological order."
+                align="start"
+            />
+
+            <section class="stack gap-4">
+                {
+                    awardsChronological.map((award) => (
+                        <article class="card stack gap-2">
+                            <h2>{award.title}</h2>
+                            <p class="meta">{prettyDate(award.date)}</p>
+                            <p class="meta">{award.awarder}</p>
+                            <p>{award.summary}</p>
+                        </article>
+                    ))
+                }
+            </section>
+        </main>
+        <ContactCTA />
+    </div>
+</BaseLayout>
+
+<style>
+    .card {
+        padding: 1.25rem;
+        border: 1px solid var(--gray-800);
+        border-radius: 1rem;
+        background: var(--gradient-subtle);
+    }
+
+    .card h2 {
+        font-size: var(--text-xl);
+    }
+
+    .meta {
+        color: var(--gray-400);
+        font-size: var(--text-sm);
+    }
+</style>

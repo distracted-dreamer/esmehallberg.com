@@ -1,0 +1,65 @@
+---
+import ContactCTA from "../components/ContactCTA.astro";
+import Hero from "../components/Hero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { name, publicationsChronological } from "../variables";
+import { prettyDate } from "../utils";
+---
+
+<BaseLayout
+    title={`Publications | ${name}`}
+    description={`Publications by ${name}`}
+>
+    <div class="stack gap-20">
+        <main class="wrapper stack gap-8">
+            <Hero
+                title="Publications"
+                tagline="Papers and writing in reverse chronological order."
+                align="start"
+            />
+
+            <section class="stack gap-4">
+                {
+                    publicationsChronological.map((publication) => (
+                        <article class="card stack gap-2">
+                            <h2>{publication.name}</h2>
+                            <p class="meta">
+                                {prettyDate(publication.releaseDate)}
+                            </p>
+                            {publication.publisher && (
+                                <p class="meta">{publication.publisher}</p>
+                            )}
+                            <p>{publication.summary}</p>
+                            {publication.url && (
+                                <p>
+                                    <a href={publication.url}>
+                                        Read publication
+                                    </a>
+                                </p>
+                            )}
+                        </article>
+                    ))
+                }
+            </section>
+        </main>
+        <ContactCTA />
+    </div>
+</BaseLayout>
+
+<style>
+    .card {
+        padding: 1.25rem;
+        border: 1px solid var(--gray-800);
+        border-radius: 1rem;
+        background: var(--gradient-subtle);
+    }
+
+    .card h2 {
+        font-size: var(--text-xl);
+    }
+
+    .meta {
+        color: var(--gray-400);
+        font-size: var(--text-sm);
+    }
+</style>
