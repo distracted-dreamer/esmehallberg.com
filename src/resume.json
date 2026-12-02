@@ -60,12 +60,12 @@
             "position": "Software Mentor",
             "url": "https://team3100.com/",
             "startDate": "2026-01-12",
-            "summary": "Mentor a 2-4 student software subteam within a 15-30 student FIRST Robotics team through robot build, testing, and competition seasons.",
+            "summary": "Mentor the software subteam (2-4 students) on a 15-30 member FIRST Robotics team through a full build and competition season.",
             "highlights": [
-                "Advise Java and WPILib development, with an emphasis on modular architecture for a student-built competition robot",
-                "Contribute robot control code for a competition robot (intake, flywheel, and indexer subsystems), including feedforward and PID tuning",
-                "Introduced Gitflow concepts and sequence and class diagrams to bring structure to an initially ad hoc codebase",
-                "Help the team adopt stronger testing and CI practices while supporting regional and World Championship competitions"
+                "Write and tune robot control code for the intake, flywheel, and indexer subsystems, including feedforward and PID loops",
+                "Coach students on modular architecture, code review, and debugging, replacing an ad-hoc codebase with a structured one",
+                "Set up Gitflow, sequence and class diagrams, and automated testing with CI",
+                "Support the team through regional and World Championship competitions"
             ]
         }
     ],
