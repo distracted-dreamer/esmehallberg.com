@@ -50,6 +50,12 @@ Pages read from `src/resume.json`, which follows the [JSON Resume](https://jsonr
 
 Cloudflare Pages builds this repo from the `main` branch. Each push runs `pnpm build` and publishes `dist/`; pull requests get their own preview deployment. A GitHub Actions workflow (`.github/workflows/ci.yml`) runs install and build on pushes and pull requests to `main` as a check.
 
+## Known issue: the build-script flag
+
+`pnpm-workspace.yaml` sets `dangerouslyAllowAllBuilds: true`. It exists **only** because the Cloudflare deploy installs `wrangler`, whose native dependencies (`workerd`, `esbuild`) fetch platform binaries in install scripts that pnpm blocks by default. Letting *every* dependency run install scripts **weakens the supply-chain posture and should not stay long-term**.
+
+**TODO: move this project from a Cloudflare Worker to a Pages project.** Pages uploads `dist/` directly, needs no wrangler, and hits none of this. After migrating, delete `pnpm-workspace.yaml` and keep pnpm's strict default.
+
 ## Notes
 
 - Dependency build scripts are enabled in `pnpm-workspace.yaml` (`dangerouslyAllowAllBuilds: true`). pnpm skips them by default, and the deploy toolchain (`workerd`, `esbuild`) needs them to fetch platform binaries.
