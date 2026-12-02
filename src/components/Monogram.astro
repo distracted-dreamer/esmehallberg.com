@@ -1,0 +1,39 @@
+---
+/**
+ * Custom monogram: a constructed "E" with a small accent marker.
+ * Used inline next to the wordmark and as the favicon source of truth
+ * (public/favicon.svg mirrors this art on a filled tile).
+ */
+import { SITE } from "../config";
+
+interface Props {
+	size?: string;
+	class?: string;
+}
+
+const { size = "1.15em", class: className } = Astro.props;
+---
+
+<svg
+	class:list={["monogram", className]}
+	width={size}
+	height={size}
+	viewBox="0 0 32 32"
+	role="img"
+	aria-label={`${SITE.name} monogram`}
+>
+	<path
+		d="M9 8h11M9 16h8M9 24h11"
+		stroke="currentColor"
+		stroke-width="2.6"
+		stroke-linecap="round"
+		fill="none"></path>
+	<circle cx="24" cy="8.5" r="2" fill="var(--accent)"></circle>
+</svg>
+
+<style>
+	.monogram {
+		display: inline-block;
+		vertical-align: -0.16em;
+	}
+</style>

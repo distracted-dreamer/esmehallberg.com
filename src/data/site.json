@@ -1,0 +1,21 @@
+{
+	"builtWith": "Astro",
+	"signOff": "Draft quickly, revise often.",
+	"nav": [
+		{ "label": "Work", "route": "work" },
+		{ "label": "Field notes", "route": "notes" },
+		{ "label": "About", "route": "about" }
+	],
+	"footer": [
+		{ "label": "Now", "route": "now" },
+		{ "label": "Résumé", "route": "resume" },
+		{ "label": "Uses", "route": "uses" },
+		{ "label": "Reading", "route": "reading" },
+		{ "label": "Colophon", "route": "colophon" }
+	],
+	"socials": [
+		{ "label": "Email", "email": true },
+		{ "label": "GitHub", "href": "https://github.com/distracted-dreamer" },
+		{ "label": "RSS", "route": "rss" }
+	]
+}

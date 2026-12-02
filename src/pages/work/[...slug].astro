@@ -1,22 +1,22 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type CollectionEntry, getCollection, render } from "astro:content";
 
-import ContactCTA from '../../components/ContactCTA.astro';
-import Hero from '../../components/Hero.astro';
-import Icon from '../../components/Icon.astro';
-import Pill from '../../components/Pill.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import DraftBadge from "../../components/DraftBadge.astro";
+import Tag from "../../components/Tag.astro";
+import { SITE } from "../../config";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { isVisible } from "../../lib/drafts";
+import { toWorkView } from "../../lib/work";
+import { ROUTES } from "../../routes";
+import { formatMonth, readingTime } from "../../utils";
 
 interface Props {
-	entry: CollectionEntry<'work'>;
+	entry: CollectionEntry<"work">;
 }
 
-// This is a dynamic route that generates a page for every Markdown file in src/content/
-// Read more about dynamic routes and this `getStaticPaths` function in the Astro docs:
-// https://docs.astro.build/en/guides/routing/#dynamic-routes
 export async function getStaticPaths() {
-	const work = await getCollection('work');
-	return work.map((entry) => ({
+	const entries = await getCollection("work", ({ data }) => isVisible(data.draft));
+	return entries.map((entry) => ({
 		params: { slug: entry.id },
 		props: { entry },
 	}));
@@ -24,127 +24,195 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const work = toWorkView(entry);
+const minutes = readingTime(entry.body);
+
+const context = [work.role, work.org].filter(Boolean).join(" · ");
+const period = [
+	work.start ? formatMonth(new Date(work.start)) : null,
+	work.end ? formatMonth(new Date(work.end)) : "Present",
+]
+	.filter(Boolean)
+	.join(" to ");
+const external = work.url ? [{ label: work.org ?? "Link", href: work.url }] : [];
+const links = [...work.links, ...external];
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
-	<div class="stack gap-20">
-		<div class="stack gap-15">
-			<header>
-				<div class="wrapper stack gap-2">
-					<a class="back-link" href="/work/"><Icon icon="arrow-left" /> Work</a>
-					<Hero title={entry.data.title} align="start">
-						<div class="details">
-							<div class="tags">
-								{entry.data.tags.map((t) => <Pill>{t}</Pill>)}
-							</div>
-							<p class="description">{entry.data.description}</p>
-						</div>
-					</Hero>
-				</div>
-			</header>
-			<main class="wrapper">
-				<div class="stack gap-10 content">
-					{entry.data.img && <img src={entry.data.img} alt={entry.data.img_alt || ''} />}
-					<div class="content">
-						<Content />
+<BaseLayout
+	title={`${work.title} · ${SITE.name}`}
+	description={work.summary}
+	path={ROUTES.workEntry.href(entry.id)}
+>
+	<article class="shell article">
+		<header class="article-head">
+			<a class="back" href={ROUTES.work.href()}>← Work</a>
+			{context && <p class="eyebrow">{context}</p>}
+			<DraftBadge draft={work.draft} />
+			<h1>{work.title}</h1>
+			<p class="lede measure">{work.summary}</p>
+			<p class="meta">
+				<span>{period}</span>
+				{minutes && <span aria-hidden="true">·</span>}
+				{minutes && <span>{minutes} min read</span>}
+			</p>
+			{
+				work.tags.length > 0 && (
+					<div class="tags">
+						{work.tags.map((t) => (
+							<Tag label={t} />
+						))}
 					</div>
-				</div>
-			</main>
+				)
+			}
+			{
+				links.length > 0 && (
+					<ul class="ext-links">
+						{links.map((l) => (
+							<li>
+								<a href={l.href}>{l.label} ↗</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</header>
+
+		{
+			work.highlights.length > 0 && (
+				<section class="highlights">
+					<p class="eyebrow">From the résumé</p>
+					<ul>
+						{work.highlights.map((h) => (
+							<li>{h}</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		{work.img && (
+			<img
+				class="hero-img"
+				src={work.img}
+				alt={work.imgAlt ?? ""}
+				loading="lazy"
+			/>
+		)}
+
+		<div class="prose">
+			<Content />
 		</div>
-		<ContactCTA />
-	</div>
+
+		<footer class="article-foot">
+			<a class="back" href={ROUTES.work.href()}>← All work</a>
+			<a class="back" href={ROUTES.resume.href()}>Résumé</a>
+		</footer>
+	</article>
 </BaseLayout>
 
 <style>
-	header {
-		padding-bottom: 2.5rem;
-		border-bottom: 1px solid var(--gray-800);
+	.article {
+		padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 8vw, 6rem);
 	}
 
-	.back-link {
-		display: none;
+	.article-head {
+		border-bottom: 1px solid var(--rule);
+		padding-bottom: 2rem;
 	}
 
-	.details {
+	.back {
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		text-decoration: none;
+		color: var(--fg-muted);
+	}
+
+	.back:hover {
+		color: var(--accent);
+	}
+
+	.article-head .eyebrow {
+		margin-top: 1.5rem;
+	}
+
+	h1 {
+		margin: 0.5rem 0 1rem;
+		max-width: 26ch;
+	}
+
+	.lede {
+		font-size: var(--text-lg);
+		color: var(--fg-muted);
+		line-height: 1.55;
+	}
+
+	.meta {
 		display: flex;
-		flex-direction: column;
-		padding: 0.5rem;
-		gap: 1.5rem;
-		justify-content: space-between;
-		align-items: center;
+		gap: 0.6rem;
+		margin-top: 1.25rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--fg-faint);
 	}
 
 	.tags {
 		display: flex;
-		gap: 0.5rem;
-	}
-
-	.description {
-		font-size: var(--text-lg);
-		max-width: 54ch;
-	}
-
-	.content {
-		max-width: 65ch;
-		margin-inline: auto;
-	}
-
-	.content > :global(* + *) {
+		flex-wrap: wrap;
+		gap: 0.35rem;
 		margin-top: 1rem;
 	}
 
-	.content :global(h1),
-	.content :global(h2),
-	.content :global(h3),
-	.content :global(h4),
-	.content :global(h5) {
-		margin: 1.5rem 0;
+	.ext-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem;
+		list-style: none;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
 	}
 
-	.content :global(img) {
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-sm);
-		background: var(--gradient-subtle);
-		border: 1px solid var(--gray-800);
+	.highlights {
+		margin-top: 2.5rem;
 	}
 
-	.content :global(blockquote) {
-		font-size: var(--text-lg);
-		font-family: var(--font-brand);
-		font-weight: 600;
-		line-height: 1.1;
-		padding-inline-start: 1.5rem;
-		border-inline-start: 0.25rem solid var(--accent-dark);
-		color: var(--gray-0);
+	.highlights ul {
+		list-style: none;
+		margin: 0.9rem 0 0;
+		padding: 0;
 	}
 
-	.back-link,
-	.content :global(a) {
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
+	.highlights li {
+		position: relative;
+		padding-inline-start: 1.2rem;
+		margin-top: 0.55rem;
+		color: var(--fg-muted);
 	}
 
-	.back-link:hover,
-	.back-link:focus,
-	.content :global(a:hover),
-	.content :global(a:focus) {
-		text-decoration-color: currentColor;
+	.highlights li::before {
+		content: "·";
+		position: absolute;
+		left: 0;
+		color: var(--fg-faint);
 	}
 
-	@media (min-width: 50em) {
-		.back-link {
-			display: block;
-			align-self: flex-start;
-		}
+	.hero-img {
+		margin-top: 2.5rem;
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--rule);
+	}
 
-		.details {
-			flex-direction: row;
-			gap: 2.5rem;
-		}
+	.prose {
+		margin-top: 2.5rem;
+	}
 
-		.content :global(blockquote) {
-			font-size: var(--text-2xl);
-		}
+	.article-foot {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 3.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--rule);
 	}
 </style>

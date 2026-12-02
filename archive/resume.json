@@ -1,0 +1,434 @@
+{
+    "meta": {
+        "theme": "desert-modern",
+        "version": "v1.0.0",
+        "lastModified": "2026-08-22T22:51:02+0000"
+    },
+    "basics": {
+        "name": "Esmé Kelley",
+        "label": "Frontend-Focused Research Engineer",
+        "image": "https://gravatar.com/avatar/d14d1f7bf9a73beb5414fa3cd69f39395f32e322b199d4813c5b79166d21df70?size=512",
+        "summary": "Frontend-focused research engineer with 5+ years of experience creating user-centered digital platforms, HCI-informed workflows, and reusable frontend systems. Brings together React and TypeScript development, applied research, and product leadership to improve scientific and engineering tools.",
+        "email": "esmekelley.elephant491@passmail.net",
+        "location": {
+            "region": "Minnesota",
+            "countryCode": "US",
+            "address": "Saint Paul, MN"
+        },
+        "profiles": [
+            {
+                "username": "distracted-dreamer",
+                "url": "https://github.com/distracted-dreamer",
+                "network": "github"
+            }
+        ]
+    },
+    "volunteer": [
+        {
+            "organization": "3M Tech Forum",
+            "position": "Software & Systems Chapter Committee Member",
+            "startDate": "2026-01-01",
+            "summary": "Help shape chapter programming and bring external speakers to the 3M technical community.",
+            "highlights": [
+                "Partner with chapter leadership to identify and coordinate external speakers for technical events"
+            ]
+        },
+        {
+            "organization": "3M Tech Forum US",
+            "position": "Webmaster",
+            "startDate": "2024-01-01",
+            "endDate": "2025-12-01",
+            "summary": "Maintained the US Tech Forum's internal SharePoint presence.",
+            "highlights": [
+                "Kept organizational lists, site content, and data current",
+                "Helped automate access for document-folder uploads and resolved content-management and site issues"
+            ]
+        },
+        {
+            "organization": "3M Tech Forum",
+            "position": "Chair, Human Factors & Perception Science Chapter",
+            "startDate": "2022-01-01",
+            "endDate": "2024-12-01",
+            "summary": "Led chapter operations and technical programming for the Human Factors & Perception Science community.",
+            "highlights": [
+                "Organized 2-5 annual events, including paid external speakers, technical demonstrations, and project workshops",
+                "Represented the chapter at senate meetings and handled annual registration, communications, and funding"
+            ]
+        },
+        {
+            "organization": "FIRST Robotics Team 3100",
+            "position": "Software Mentor",
+            "url": "https://team3100.com/",
+            "startDate": "2026-01-12",
+            "summary": "Mentor a 2-4 student software subteam within a 15-30 student FIRST Robotics team through robot build, testing, and competition seasons.",
+            "highlights": [
+                "Advise Java and WPILib development, with an emphasis on modular architecture for a student-built competition robot",
+                "Introduced Gitflow concepts and sequence and class diagrams to bring structure to an initially ad hoc codebase",
+                "Help the team adopt stronger testing and CI practices while supporting regional and World Championship competitions"
+            ]
+        }
+    ],
+    "education": [
+        {
+            "institution": "Iowa State University",
+            "url": "https://www.iastate.edu/",
+            "area": "Human-Computer Interaction & Computer Engineering",
+            "studyType": "MS",
+            "location": "Ames, IA",
+            "startDate": "2020-05-01",
+            "endDate": "2022-09-01",
+            "courses": [
+                "Thesis: Evaluation of MolCog Software and NUPACK Integration — integrated NUPACK into a 3D molecular-design interface and led a 48-participant comparative study of productivity, errors, learning, and user experience"
+            ]
+        },
+        {
+            "institution": "Iowa State University",
+            "url": "https://www.iastate.edu/",
+            "location": "Ames, IA",
+            "area": "Software Engineering",
+            "studyType": "BS",
+            "startDate": "2016-08-01",
+            "endDate": "2020-05-01"
+        }
+    ],
+    "work": [
+        {
+            "highlights": [
+                "Create digital workflows for CRDP material scientists and application engineers, including sample tracking, lineage visualization, and spreadsheet-to-GEMD transformation and validation",
+                "Contribute React and TypeScript interfaces to R&D Central, a centralized monorepo for literature and document-analysis retrieval-augmented generation (RAG) applications and project file and metadata management",
+                "Established an accessible shared React component library with Figma design foundations, Storybook documentation, production components, and frontend standards; 3+ CRDP teams are testing early adoption",
+                "Deliver tested frontend applications and reusable platform capabilities with React, TypeScript, Tailwind CSS, Vite, Playwright, GitHub Actions, and GitHub Copilot"
+            ],
+            "company": "3M",
+            "name": "3M",
+            "position": "Senior Software Development Engineer",
+            "url": "https://www.3m.com/",
+            "location": "Maplewood, MN",
+            "startDate": "2026-05-01"
+        },
+        {
+            "highlights": [
+                "Directed a five-developer modernization initiative for GEMD-based materials and process tracking used by adhesives application engineers in South Korea",
+                "Managed backlog priorities, sprint planning and refinement, user-feedback sessions, stakeholder coordination, and product and UX decisions from December 2022 through July 2023",
+                "Extended the GEMD schema to better represent materials and process information"
+            ],
+            "company": "3M",
+            "name": "3M",
+            "position": "Advanced Research Engineer",
+            "url": "https://www.3m.com/",
+            "location": "Maplewood, MN",
+            "startDate": "2022-08-01",
+            "endDate": "2026-05-01"
+        },
+        {
+            "highlights": [
+                "Integrated reinforcement learning into a Unity simulation to evaluate optimal alert modalities"
+            ],
+            "company": "3M",
+            "name": "3M",
+            "position": "Data Science Intern",
+            "url": "https://www.3m.com/",
+            "location": "Maplewood, MN",
+            "startDate": "2021-05-01",
+            "endDate": "2021-08-01"
+        },
+        {
+            "highlights": [
+                "Used HTC Vive and Unity to create a mixed-reality learning environment with greater speed and fidelity",
+                "Built an educational review dashboard for Iowa State University instructors using an open-source computer-vision platform"
+            ],
+            "company": "Virtual Reality Applications Center",
+            "name": "Virtual Reality Applications Center",
+            "position": "Research/Graduate Assistant",
+            "url": "http://www.vrac.iastate.edu/",
+            "location": "Ames, IA",
+            "startDate": "2018-01-01",
+            "endDate": "2022-07-01"
+        },
+        {
+            "highlights": [
+                "Guided a five-engineer team through technology discovery and delivery of 13 client-facing React application pages"
+            ],
+            "company": "Buildertrend",
+            "position": "Software Development Intern",
+            "url": "https://buildertrend.com/",
+            "location": "Omaha, NE",
+            "startDate": "2019-05-01",
+            "endDate": "2019-08-01"
+        },
+        {
+            "highlights": [
+                "Served as lead developer for a virtual-reality farming-hazard simulation intended to reduce field accidents"
+            ],
+            "url": "https://designmillinc.com/",
+            "endDate": "2018-08-01",
+            "startDate": "2018-05-01",
+            "location": "Dubuque, IA",
+            "position": "Software Development Intern",
+            "company": "Design Mill Inc."
+        }
+    ],
+    "skills": [
+        {
+            "name": "Languages",
+            "keywords": [
+                "TypeScript",
+                "JavaScript",
+                "HTML",
+                "CSS",
+                "JSX/TSX",
+                "Bash/Shell",
+                "YAML",
+                "Markdown",
+                "SQL",
+                "C#",
+                "Java",
+                "Python"
+            ]
+        },
+        {
+            "name": "Frontend Engineering",
+            "keywords": [
+                "React",
+                "Component-driven development",
+                "Design systems",
+                "Reusable component libraries",
+                "Accessible web development",
+                "Semantic HTML",
+                "Responsive design",
+                "Frontend architecture",
+                "Monorepo frontend development",
+                "REST API integration"
+            ]
+        },
+        {
+            "name": "Frontend Tooling & Frameworks",
+            "keywords": [
+                "Vite",
+                "Tailwind CSS",
+                "Storybook",
+                "Node.js",
+                "Remix",
+                "Astro",
+                "Client-side state management",
+                "Form development and validation",
+                "Data visualization"
+            ]
+        },
+        {
+            "name": "Testing, Tooling & Delivery",
+            "keywords": [
+                "Playwright",
+                "End-to-end and component testing",
+                "Unit testing",
+                "Accessibility and visual regression testing",
+                "Test automation",
+                "Git and GitHub",
+                "GitHub Actions and CI/CD",
+                "Docker",
+                "Monorepo tooling",
+                "Code review"
+            ]
+        },
+        {
+            "name": "Data, APIs & AI",
+            "keywords": [
+                "REST API development and design",
+                "OpenAPI/Swagger",
+                "Relational database design and SQL",
+                "Data modeling and validation",
+                "JSON Schema and GEMD",
+                "Retrieval-augmented generation (RAG)",
+                "AI application interfaces",
+                "LLM-assisted development",
+                "Human-AI interaction",
+                "Data analysis"
+            ]
+        },
+        {
+            "name": "Product, HCI & Research",
+            "keywords": [
+                "Human-Centered Design",
+                "Human-Computer Interaction",
+                "User research and usability testing",
+                "User interviews and feedback synthesis",
+                "UX prototyping and Figma",
+                "Product discovery and requirements gathering",
+                "Product ownership",
+                "Sprint planning and refinement",
+                "Research and experimental design",
+                "Qualitative and quantitative analysis"
+            ]
+        },
+        {
+            "name": "Immersive & Research Technology",
+            "keywords": [
+                "Blender",
+                "Computer vision",
+                "Eye tracking",
+                "Unity simulation development",
+                "Virtual, augmented, and mixed reality",
+                "Research prototyping",
+                "3D printing"
+            ]
+        }
+    ],
+    "interests": [
+        {
+            "name": "3D Printing",
+            "keywords": [
+                "3d",
+                "3d-printing"
+            ]
+        },
+        {
+            "name": "Novel Input systems",
+            "keywords": [
+                "input-systems"
+            ]
+        },
+        {
+            "name": "Redirected Walking in Virtual Reality",
+            "keywords": [
+                "rdw",
+                "redirected walking"
+            ]
+        },
+        {
+            "name": "Interface design",
+            "keywords": [
+                "ui",
+                "ux"
+            ]
+        },
+        {
+            "name": "Machine Learning Interfaces",
+            "keywords": [
+                "ml"
+            ]
+        },
+        {
+            "name": "Game Development",
+            "keywords": [
+                "unity3d"
+            ]
+        }
+    ],
+    "references": [],
+    "languages": [],
+    "projects": [
+        {
+            "keywords": [
+                "TypeScript",
+                "React",
+                "Figma",
+                "Storybook",
+                "Playwright",
+                "GitHub Actions"
+            ],
+            "name": "CRDP React Component Library",
+            "description": "Accessible React component library for consistent internal interface development across CRDP.",
+            "highlights": [
+                "Initiated the library and set its architecture, tooling, accessibility standards, and Figma design foundations",
+                "Created 30+ production components with Storybook documentation, testing workflows, and CI support",
+                "Enabled early adoption by 3+ CRDP teams, reducing duplicated frontend work and improving UI consistency"
+            ],
+            "roles": [],
+            "entity": "CRDP",
+            "type": "component library",
+            "startDate": "2024-04-17"
+        },
+        {
+            "keywords": [
+                "Unity",
+                "C#",
+                "NUPACK",
+                "Human-Centered Design",
+                "Experimental design"
+            ],
+            "name": "Evaluation of MolCog Software and NUPACK Integration",
+            "description": "Master's thesis integrating NUPACK DNA-origami analysis into MolCog, a 3D molecular-design interface, and evaluating it against a conventional 2D tool suite.",
+            "highlights": [
+                "Integrated NUPACK into MolCog and built interface capabilities for molecular-design workflows",
+                "Designed, conducted, and analyzed a 48-participant between-subjects study of productivity, errors, conceptual learning, and user experience",
+                "Found promise for productivity and learning with 3D integrated workflows while identifying user-experience improvements needed for molecular-design tasks"
+            ],
+            "url": "https://dr.lib.iastate.edu/handle/20.500.12876/105487",
+            "roles": [],
+            "entity": "ISU",
+            "type": "software application",
+            "startDate": "2020-08-01",
+            "endDate": "2022-12-01"
+        }
+    ],
+    "awards": [
+        {
+            "title": "1% Annual TCC Award",
+            "date": "2024-12-18",
+            "awarder": "3M",
+            "summary": "Recognized for creating a new component-library system with planning, confidence, and dedication."
+        },
+        {
+            "title": "3M Tech Forum Gold Star Chair Awardee",
+            "date": "2023-12-25",
+            "awarder": "3M US Tech Forum",
+            "summary": "Recognized for exceptional chapter leadership in the 3M Tech Forum, a community for scientists and technical professionals to share ideas."
+        },
+        {
+            "title": "ISU Usabilathon Winner",
+            "date": "2021-03-01",
+            "awarder": "HCI Student Group",
+            "summary": "Created and documented a user-interface mockup to help underserved students understand financial-aid options."
+        },
+        {
+            "title": "Graduate Student Teaching Impact Award",
+            "date": "2020-12-01",
+            "awarder": "Iowa State University",
+            "summary": "Recognized for outstanding teaching achievement; awarded to the top 10% of teaching assistants"
+        },
+        {
+            "title": "Intel Ultimate Coder Challenge Winner",
+            "date": "2018-12-01",
+            "awarder": "Intel",
+            "summary": "Recognized for developing a virtual agriculture sprayer simulation, selected as the most innovative revolutionary commercial application for the virtual world."
+        }
+    ],
+    "certificates": [],
+    "publications": [
+        {
+            "name": "Augmented Reality and User Interface for the Sustainable Product Architecture and Supplier Selection (S-PASS) Cyberlearning Tool",
+            "publisher": "Iowa State University Virtual Reality Applications Center",
+            "releaseDate": "2017-08-01",
+            "url": "https://www.vrac.iastate.edu/wp-content/uploads/reu2017/CooLSLiCE_Paper.docx",
+            "summary": "Examines web and augmented-reality versions of a cyberlearning tool, evaluating how dynamic learning elements affect usability, motivation, and engineering students’ learning performance."
+        },
+        {
+            "name": "Web Design with Accessibility in Mind",
+            "publisher": "",
+            "releaseDate": "2019-11-03",
+            "url": "https://scholar.google.com/scholar?cluster=16090514821170253895",
+            "summary": "Practical guidance for designing and developing web content that is accessible to people with disabilities."
+        },
+        {
+            "name": "TeachActive Feedback Dashboard: Using Automated Classroom Analytics to Visualize Pedagogical Strategies at a Glance",
+            "publisher": "",
+            "releaseDate": "2021-01-01",
+            "url": "https://dl.acm.org/doi/10.1145/3411763.3451709",
+            "summary": "Describes TEACHActive, a feedback dashboard that transforms automated classroom observations into visual analytics that help instructors reflect on active-learning facilitation strategies."
+        },
+        {
+            "name": "Designing the TEACHActive Feedback Dashboard: A Human Centered Approach",
+            "publisher": "11th International Conference on Learning Analytics & Knowledge (LAK21)",
+            "releaseDate": "2021-04-01",
+            "url": "https://dr.lib.iastate.edu/server/api/core/bitstreams/49a9053b-5920-4815-840c-b4e3b9f27102/content",
+            "summary": "Presents a human-centered design process for TEACHActive, using personas, instructor interviews, and walkthroughs to develop a classroom-analytics feedback dashboard."
+        },
+        {
+            "name": "University Implementation of TEACHActive - An Automated Classroom Feedback System and Dashboard",
+            "publisher": "2021 HFES 65th International Annual Meeting",
+            "releaseDate": "2021-09-01",
+            "url": "https://journals.sagepub.com/doi/pdf/10.1177/1071181321651186",
+            "summary": "Documents the institutional deployment of an automated classroom-feedback system, including lessons on recruitment, privacy, hardware, software, and campus IT support."
+        }
+    ]
+}

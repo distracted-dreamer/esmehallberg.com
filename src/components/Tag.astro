@@ -1,0 +1,22 @@
+---
+interface Props {
+	label: string;
+}
+const { label } = Astro.props;
+---
+
+<span class="tag">{label}</span>
+
+<style>
+	.tag {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.02em;
+		color: var(--fg-muted);
+		border: 1px solid var(--rule-strong);
+		border-radius: var(--radius);
+		padding: 0.12rem 0.5rem;
+		white-space: nowrap;
+	}
+</style>

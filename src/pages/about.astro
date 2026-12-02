@@ -1,105 +1,119 @@
 ---
-import ContactCTA from "../components/ContactCTA.astro";
-import Hero from "../components/Hero.astro";
+import { getEntry, render } from "astro:content";
+
+import DraftBadge from "../components/DraftBadge.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE } from "../config";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { SHOW_DRAFTS } from "../lib/drafts";
+import { ROUTES } from "../routes";
+import { period } from "../utils";
 import {
-	awardsChronological,
 	basics,
 	educationChronological,
-	name,
-	projectsChronological,
-	publicationsChronological,
-	volunteerChronological,
+	email,
+	profiles,
 	workChronological,
 } from "../variables";
-import { period } from "../utils";
+
+// Page copy lives in src/content/pages/about.md
+const about = (await getEntry("pages", "about"))!;
+if (about.data.draft && !SHOW_DRAFTS) return Astro.rewrite("/404");
+const { Content } = await render(about);
+
+const github = profiles.find((p) => p.network.toLowerCase() === "github");
 ---
 
-<BaseLayout title={`About | ${name}`} description={basics.summary}>
-	<div class="stack gap-20">
-		<main class="wrapper about">
-			<Hero
-				title="About"
-				tagline="An overview of my background in frontend engineering, research, and product-focused software development."
-			>
-				<img
-					width="1553"
-					height="873"
-					src="/assets/at-work.jpg"
-					alt={`${name} at work with a colleague`}
-				/>
-			</Hero>
+<BaseLayout
+	title={`About · ${SITE.name}`}
+	description={basics.summary}
+	path={ROUTES.about.href()}
+>
+	<div class="shell about">
+		<PageHeader eyebrow={about.data.eyebrow} title={basics.name}>
+			<p class="lede measure">
+				{basics.label}, based in {basics.location.address}. {about.data.lede}
+			</p>
+			<DraftBadge draft={about.data.draft} />
+		</PageHeader>
 
-			<section>
-				<h2 class="section-title">Background</h2>
-				<div class="content">
-					<p>{basics.summary}</p>
-					<p>
-						Based in {basics.location.address}, I focus on building
-						reliable, accessible, and research-informed digital
-						tools that help teams move from ideas to decisions
-						quickly.
-					</p>
-				</div>
-			</section>
-			<section>
-				<h2 class="section-title">Experience</h2>
-				<div class="content stack gap-4">
-					{
-						workChronological.map((job) => (
-							<article class="timeline-item">
-								<header>
-									<h3>{job.position}</h3>
-									<p class="meta">
-										{job.company} • {job.location}
-									</p>
-									<p class="meta">
-										{period(job.startDate, job.endDate)}
-									</p>
-								</header>
-							</article>
-						))
-					}
-				</div>
-			</section>
-			<section>
-				<h2 class="section-title">Education</h2>
-				<div class="content">
-					{
-						educationChronological.map((item) => (
-							<article class="timeline-item">
+		<section aria-labelledby="bio-h">
+			<h2 id="bio-h" class="eyebrow">Background</h2>
+			<div class="prose">
+				<p>{basics.summary}</p>
+				<Content />
+			</div>
+		</section>
+
+		{
+			about.data.principles.length > 0 && (
+				<section aria-labelledby="principles-h">
+					<h2 id="principles-h" class="eyebrow">
+						How I work
+					</h2>
+					<ul class="principles">
+						{about.data.principles.map((p) => (
+							<li>
+								<strong>{p.title}</strong> {p.body}
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		<section aria-labelledby="exp-h">
+			<h2 id="exp-h" class="eyebrow">Experience</h2>
+			<ul class="timeline">
+				{
+					workChronological.map((job) => (
+						<li>
+							<div class="role">
+								<h3>{job.position}</h3>
+								<p class="org">
+									{job.company}
+									{job.location ? ` · ${job.location}` : ""}
+								</p>
+							</div>
+							<p class="when">{period(job.startDate, job.endDate)}</p>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section aria-labelledby="edu-h">
+			<h2 id="edu-h" class="eyebrow">Education</h2>
+			<ul class="timeline">
+				{
+					educationChronological.map((item) => (
+						<li>
+							<div class="role">
 								<h3>
-									{item.studyType} • {item.area}
+									{item.studyType}, {item.area}
 								</h3>
-								<p class="meta">
-									{item.institution} • {item.location}
+								<p class="org">
+									{item.institution}
+									{item.location ? ` · ${item.location}` : ""}
 								</p>
-								<p class="meta">
-									{period(item.startDate, item.endDate)}
-								</p>
-							</article>
-						))
-					}
-				</div>
-			</section>
-			<section>
-				<h2 class="section-title">Resume Sections</h2>
-				<div class="content links">
-					<a href="/projects/"
-						>Projects ({projectsChronological.length})</a
-					>
-					<a href="/volunteer/"
-						>Volunteer ({volunteerChronological.length})</a
-					>
-					<a href="/publications/"
-						>Publications ({publicationsChronological.length})</a
-					>
-					<a href="/awards/">Awards ({awardsChronological.length})</a>
-				</div>
-			</section>
-		</main>
+							</div>
+							<p class="when">{period(item.startDate, item.endDate)}</p>
+						</li>
+					))
+				}
+			</ul>
+		</section>
 
-		<ContactCTA />
+		<section aria-labelledby="else-h">
+			<h2 id="else-h" class="eyebrow">Elsewhere</h2>
+			<ul class="elsewhere">
+				<li><a href={ROUTES.resume.href()}>Résumé</a></li>
+				<li><a href={ROUTES.now.href()}>Now</a></li>
+				<li><a href={ROUTES.work.href()}>Work</a></li>
+				<li><a href={`mailto:${email}`}>{email}</a></li>
+				{github && <li><a href={github.url} rel="me">GitHub</a></li>}
+			</ul>
+		</section>
 	</div>
 </BaseLayout>
 
@@ -107,85 +121,84 @@ import { period } from "../utils";
 	.about {
 		display: flex;
 		flex-direction: column;
-		gap: 3.5rem;
+		gap: clamp(2.5rem, 6vw, 4.5rem);
+		padding-bottom: clamp(3rem, 8vw, 6rem);
 	}
 
-	img {
-		margin-top: 1.5rem;
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-md);
-	}
-
-	section {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		color: var(--gray-200);
-	}
-
-	.section-title {
-		grid-column-start: 1;
-		font-size: var(--text-xl);
-		color: var(--gray-0);
-	}
-
-	.content {
-		grid-column: 2 / 4;
-	}
-
-	.timeline-item {
-		padding-bottom: 1rem;
-		border-bottom: 1px solid var(--gray-800);
-	}
-
-	.timeline-item h3 {
-		font-size: var(--text-lg);
-		margin-bottom: 0.35rem;
-	}
-
-	.meta {
-		color: var(--gray-400);
-		font-size: var(--text-sm);
-	}
-
-	.links {
-		display: flex;
-		flex-wrap: wrap;
+	.about section {
+		display: grid;
 		gap: 1rem;
 	}
 
-	.links a {
-		padding: 0.5rem 1rem;
-		border: 1px solid var(--gray-700);
-		border-radius: 999rem;
-		text-decoration: none;
-		color: var(--gray-100);
+	html :global(.about) :is(h2.eyebrow) {
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--rule);
 	}
 
-	.content :global(a) {
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
+	.timeline,
+	.elsewhere {
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
 
-	.content :global(a:hover),
-	.content :global(a:focus) {
-		text-decoration-color: currentColor;
+	.timeline > li {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem 2rem;
+		padding-block: 1.1rem;
+		border-bottom: 1px solid var(--rule);
 	}
 
-	@media (min-width: 50em) {
-		.about {
-			display: grid;
-			grid-template-columns: 1fr 60% 1fr;
-		}
+	.timeline h3 {
+		font-family: var(--font-sans);
+		font-size: var(--text-base);
+		font-weight: 600;
+		letter-spacing: 0;
+	}
 
-		.about > :global(:first-child) {
-			grid-column-start: 2;
-		}
+	.org {
+		color: var(--fg-muted);
+		font-size: var(--text-sm);
+		margin-top: 0.15rem;
+	}
 
-		section {
-			display: contents;
-			font-size: var(--text-lg);
+	.when {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--fg-faint);
+		white-space: nowrap;
+	}
+
+	.elsewhere {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+	}
+
+	.principles {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.principles > li {
+		padding-block: 0.9rem;
+		border-bottom: 1px solid var(--rule);
+		color: var(--fg-muted);
+	}
+
+	.principles strong {
+		color: var(--fg);
+	}
+
+	@media (min-width: 52em) {
+		.about section {
+			grid-template-columns: 12rem 1fr;
+			gap: 2rem;
 		}
 	}
 </style>

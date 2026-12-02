@@ -1,33 +1,33 @@
 ---
-title: GEMD Workflow Modernization
-publishDate: 2023-07-01 00:00:00
-img: /assets/work-gemd.jpg
-img_alt: Gel electrophoresis in UV light representing structured lab workflow and data modeling
-description: |
-  Modernization initiative for GEMD-based materials and process tracking,
-  including schema evolution and product workflow leadership.
+# Anchored to the 3M Advanced Research Engineer role. Title override because the
+# résumé item is a role; dates and org still come from the résumé.
+resumeRef: work/3m-advanced-research-engineer-2022-08
+title: Modernizing a GEMD materials-tracking workflow
 tags:
-  - Product Leadership
-  - Data Modeling
-  - Workflow Design
+  - Data modeling
+  - GEMD
+  - Product
+  - Leadership
+featured: true
+draft: true # unreviewed, dev-only until approved
 ---
 
-## Overview
+## The problem
 
-I led a five-developer modernization effort for materials and process tracking used by adhesives application engineers.
+Adhesives application engineers in South Korea tracked materials and processes through tools that had accumulated years of workarounds. The data model was rigid, the workflow fought the science, and the interface assumed the user already knew where everything lived.
 
-The project combined platform maintenance and product direction, requiring close alignment with technical stakeholders and domain users.
+## Approach
 
-## Scope
+I directed a five-developer team through a modernization initiative, owning both the technical direction and the product decisions:
 
-I managed backlog priorities, sprint planning, refinement, user-feedback sessions, and coordination across teams from December 2022 through July 2023.
+- **Ran discovery with the people who used it.** Feedback sessions surfaced where the workflow diverged from the data model.
+- **Owned the backlog.** Sprint planning, refinement, stakeholder coordination, and the day-to-day product and UX calls.
+- **Extended the GEMD schema** so materials and process information could be represented faithfully instead of forced into fields that didn't fit.
 
-### Technical Focus
+## Outcome
 
-The team expanded the GEMD schema to better represent real materials and process information while improving day-to-day usability.
+The team shipped a modernized workflow that mapped to how the engineers worked, with a data model flexible enough to represent the materials science rather than the other way around.
 
-### Outcome
+## What I'd carry forward
 
-The modernization created a stronger foundation for process visibility, material traceability, and future product growth.
-
-The project also sharpened repeatable delivery practices that helped balance short-term requests with long-term architecture quality.
+Leading five engineers taught me that the technical decisions are the easy part to get right and the hardest to agree on. Most of the work came from aligning people early on what "done" meant, then protecting the team's focus while that held.

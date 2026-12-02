@@ -1,0 +1,352 @@
+---
+import { SITE } from "../config";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ROUTES } from "../routes";
+import { formatLongDate, period } from "../utils";
+import {
+	awardsChronological,
+	basics,
+	educationChronological,
+	email,
+	projectsChronological,
+	publicationsChronological,
+	profiles,
+	ResumeJSON,
+	volunteerChronological,
+	workChronological,
+} from "../variables";
+
+const github = profiles.find((p) => p.network.toLowerCase() === "github");
+const skills = ResumeJSON.skills;
+---
+
+<BaseLayout
+	title={`Résumé · ${SITE.name}`}
+	description={basics.summary}
+	path={ROUTES.resume.href()}
+>
+	<div class="shell resume">
+		<div class="toolbar no-print">
+			<a class="back" href={ROUTES.home.href()}>← Home</a>
+			<a
+				class="pdf"
+				href="/esme-hallberg-resume.pdf"
+				download="Esme-Hallberg-Resume.pdf"
+			>
+				Download PDF
+			</a>
+		</div>
+
+		<header class="rs-head">
+			<h1>{basics.name}</h1>
+			<p class="label">{basics.label}</p>
+			<ul class="contact">
+				<li><a href={`mailto:${email}`}>{email}</a></li>
+				<li>{basics.location.address}</li>
+				{github && <li><a href={github.url}>{github.url}</a></li>}
+			</ul>
+		</header>
+
+		<section>
+			<h2>Summary</h2>
+			<p>{basics.summary}</p>
+		</section>
+
+		<section>
+			<h2>Experience</h2>
+			{
+				workChronological.map((job) => (
+					<article class="item">
+						<div class="item-head">
+							<h3>
+								{job.position} <span class="at">· {job.company}</span>
+							</h3>
+							<p class="when">
+								{period(job.startDate, job.endDate)}
+								{job.location ? ` · ${job.location}` : ""}
+							</p>
+						</div>
+						{job.highlights && (
+							<ul>
+								{job.highlights.map((h) => (
+									<li>{h}</li>
+								))}
+							</ul>
+						)}
+					</article>
+				))
+			}
+		</section>
+
+		<section>
+			<h2>Education</h2>
+			{
+				educationChronological.map((item) => (
+					<article class="item">
+						<div class="item-head">
+							<h3>
+								{item.studyType}, {item.area}
+							</h3>
+							<p class="when">{period(item.startDate, item.endDate)}</p>
+						</div>
+						<p class="org">
+							{item.institution}
+							{item.location ? ` · ${item.location}` : ""}
+						</p>
+						{item.courses && (
+							<ul>
+								{item.courses.map((c) => (
+									<li>{c}</li>
+								))}
+							</ul>
+						)}
+					</article>
+				))
+			}
+		</section>
+
+		<section>
+			<h2>Projects</h2>
+			{
+				projectsChronological.map((p) => (
+					<article class="item">
+						<div class="item-head">
+							<h3>{p.name}</h3>
+							<p class="when">{period(p.startDate, p.endDate)}</p>
+						</div>
+						<p>{p.description}</p>
+						{p.highlights && (
+							<ul>
+								{p.highlights.map((h) => (
+									<li>{h}</li>
+								))}
+							</ul>
+						)}
+					</article>
+				))
+			}
+		</section>
+
+		<section>
+			<h2>Skills</h2>
+			<ul class="skills">
+				{
+					skills.map((group) => (
+						<li>
+							<span class="skill-name">{group.name}:</span>{" "}
+							{group.keywords.join(", ")}
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section>
+			<h2>Volunteer</h2>
+			{
+				volunteerChronological.map((v) => (
+					<article class="item">
+						<div class="item-head">
+							<h3>
+								{v.position} <span class="at">· {v.organization}</span>
+							</h3>
+							<p class="when">{period(v.startDate, v.endDate)}</p>
+						</div>
+						{v.summary && <p>{v.summary}</p>}
+					</article>
+				))
+			}
+		</section>
+
+		<section>
+			<h2>Awards</h2>
+			<ul class="plain">
+				{
+					awardsChronological.map((a) => (
+						<li>
+							<strong>{a.title}</strong>, {a.awarder},{" "}
+							{formatLongDate(new Date(a.date))}
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section>
+			<h2>Publications</h2>
+			<ul class="plain">
+				{
+					publicationsChronological.map((p) => (
+						<li>
+							<strong>{p.name}</strong>
+							{p.publisher ? `, ${p.publisher}` : ""},{" "}
+							{formatLongDate(new Date(p.releaseDate))}
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<p class="updated no-print">
+			Last updated {formatLongDate(new Date(ResumeJSON.meta.lastModified))}.
+		</p>
+	</div>
+</BaseLayout>
+
+<style>
+	.resume {
+		max-width: 52rem;
+		padding-block: clamp(2rem, 5vw, 3rem) clamp(3rem, 8vw, 5rem);
+	}
+
+	.toolbar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 2.5rem;
+	}
+
+	.back,
+	.pdf {
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+	}
+
+	.back {
+		text-decoration: none;
+		color: var(--fg-muted);
+	}
+
+	.pdf {
+		border: 1px solid var(--rule-strong);
+		border-radius: var(--radius);
+		color: var(--fg);
+		padding: 0.4rem 0.8rem;
+		text-decoration: none;
+	}
+
+	.pdf:hover {
+		border-color: var(--fg-muted);
+		color: var(--accent);
+	}
+
+	.rs-head {
+		border-bottom: 2px solid var(--fg);
+		padding-bottom: 1.25rem;
+	}
+
+	.rs-head h1 {
+		margin: 0;
+	}
+
+	.label {
+		font-size: var(--text-lg);
+		color: var(--fg-muted);
+		margin-top: 0.25rem;
+	}
+
+	.contact {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.25rem;
+		list-style: none;
+		margin: 0.9rem 0 0;
+		padding: 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--fg-muted);
+	}
+
+	section {
+		margin-top: 2.25rem;
+	}
+
+	section h2 {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		color: var(--fg-faint);
+		font-weight: 500;
+		border-bottom: 1px solid var(--rule);
+		padding-bottom: 0.4rem;
+		margin-bottom: 1rem;
+	}
+
+	.item + .item {
+		margin-top: 1.25rem;
+	}
+
+	.item-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.15rem 1.5rem;
+	}
+
+	.item h3 {
+		font-family: var(--font-sans);
+		font-size: var(--text-base);
+		font-weight: 600;
+		letter-spacing: 0;
+	}
+
+	.at {
+		font-weight: 400;
+		color: var(--fg-muted);
+	}
+
+	.when {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--fg-faint);
+		white-space: nowrap;
+	}
+
+	.org {
+		color: var(--fg-muted);
+		font-size: var(--text-sm);
+	}
+
+	.item ul,
+	.skills,
+	.plain {
+		list-style: none;
+		margin: 0.5rem 0 0;
+		padding: 0;
+	}
+
+	.item ul li {
+		position: relative;
+		padding-inline-start: 1.1rem;
+		color: var(--fg-muted);
+		font-size: var(--text-sm);
+		margin-top: 0.3rem;
+	}
+
+	.item ul li::before {
+		content: "·";
+		position: absolute;
+		left: 0;
+		color: var(--fg-faint);
+	}
+
+	.skills li,
+	.plain li {
+		font-size: var(--text-sm);
+		color: var(--fg-muted);
+		margin-top: 0.35rem;
+	}
+
+	.skill-name {
+		color: var(--fg);
+		font-weight: 600;
+	}
+
+	.updated {
+		margin-top: 2.5rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--fg-faint);
+	}
+</style>

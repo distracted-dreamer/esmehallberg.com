@@ -1,8 +1,64 @@
 ---
-import Hero from '../components/Hero.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEntry } from "astro:content";
+
+import DraftBadge from "../components/DraftBadge.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ROUTES } from "../routes";
+
+// Page copy lives in src/content/pages/notfound.md
+const page = (await getEntry("pages", "notfound"))!;
+
+const links = [
+	{ label: "Home", href: ROUTES.home.href() },
+	{ label: "Work", href: ROUTES.work.href() },
+	{ label: "Field notes", href: ROUTES.notes.href() },
+	{ label: "About", href: ROUTES.about.href() },
+];
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+<BaseLayout
+	title="404: Page not found"
+	description={page.data.body ?? "That page doesn't exist."}
+	noindex={true}
+>
+	<div class="shell notfound">
+		<p class="eyebrow">{page.data.eyebrow ?? "404"}</p>
+		<DraftBadge draft={page.data.draft} />
+		<h1>{page.data.title ?? "Not found"}</h1>
+		<p class="measure">{page.data.body}</p>
+		<ul class="links">
+			{
+				links.map((l) => (
+					<li>
+						<a href={l.href}>{l.label}</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
 </BaseLayout>
+
+<style>
+	.notfound {
+		padding-block: clamp(3rem, 12vw, 8rem);
+	}
+
+	h1 {
+		margin: 0.6rem 0 1rem;
+	}
+
+	p {
+		color: var(--fg-muted);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem;
+		list-style: none;
+		margin: 1.75rem 0 0;
+		padding: 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+	}
+</style>

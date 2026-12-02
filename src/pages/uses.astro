@@ -1,0 +1,78 @@
+---
+import { getEntry } from "astro:content";
+
+import DraftBadge from "../components/DraftBadge.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE } from "../config";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SHOW_DRAFTS } from "../lib/drafts";
+import { ROUTES } from "../routes";
+
+// Page copy lives in src/content/pages/uses.md
+const page = (await getEntry("pages", "uses"))!;
+if (page.data.draft && !SHOW_DRAFTS) return Astro.rewrite("/404");
+const { eyebrow, title, lede, groups } = page.data;
+---
+
+<BaseLayout
+	title={`Uses · ${SITE.name}`}
+	description={lede ?? "The tools and practices behind the work."}
+	path={ROUTES.uses.href()}
+>
+	<div class="shell uses">
+		<PageHeader eyebrow={eyebrow} title={title ?? "Uses"} lede={lede} />
+
+		<DraftBadge draft={page.data.draft} />
+
+		<div class="groups">
+			{
+				groups.map((group) => (
+					<section>
+						<h2 class="eyebrow">{group.heading}</h2>
+						<ul>
+							{group.items.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</section>
+				))
+			}
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.uses {
+		padding-bottom: clamp(3rem, 8vw, 6rem);
+	}
+
+	.groups {
+		display: grid;
+		gap: 2rem;
+	}
+
+	section h2 {
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--rule);
+		margin-bottom: 0.9rem;
+	}
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	li {
+		padding-block: 0.5rem;
+		border-bottom: 1px solid var(--rule);
+		color: var(--fg-muted);
+	}
+
+	@media (min-width: 52em) {
+		.groups {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 2.5rem 4rem;
+		}
+	}
+</style>

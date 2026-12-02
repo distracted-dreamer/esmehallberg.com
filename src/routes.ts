@@ -1,38 +1,21 @@
-type RouteInfo = {
-    href: () => string;
-    title: string;
-};
-
-const ROUTE_IDS = {
-    HOME: "home",
-    ABOUT: "about",
-    PORTFOLIO: "portfolio",
-    AWARDS: "awards",
-    PUBLICATIONS: "publications",
-} as const;
-type RouteId = (typeof ROUTE_IDS)[keyof typeof ROUTE_IDS];
+/**
+ * Central route table. Keep href helpers here so navigation, feeds, and
+ * canonical links never drift apart.
+ */
 
 const ROUTES = {
-    home: {
-        href: () => "/",
-        title: "Home",
-    },
-    about: {
-        href: () => "/about",
-        title: "About",
-    },
-    portfolio: {
-        href: (id?: string) => (id ? `/portfolio/${id}` : "/portfolio"),
-        title: "Portfolio",
-    },
-    awards: {
-        href: (id?: string) => (id ? `/awards/${id}` : "/awards"),
-        title: "Awards",
-    },
-    publications: {
-        href: (id?: string) => (id ? `/publications/${id}` : "/publications"),
-        title: "Publications",
-    },
-} satisfies Record<RouteId, RouteInfo>;
+	home: { href: () => "/", title: "Home" },
+	work: { href: () => "/work/", title: "Work" },
+	workEntry: { href: (slug: string) => `/work/${slug}/`, title: "Case study" },
+	notes: { href: () => "/notes/", title: "Field notes" },
+	noteEntry: { href: (slug: string) => `/notes/${slug}/`, title: "Note" },
+	about: { href: () => "/about/", title: "About" },
+	resume: { href: () => "/resume/", title: "Résumé" },
+	now: { href: () => "/now/", title: "Now" },
+	uses: { href: () => "/uses/", title: "Uses" },
+	reading: { href: () => "/reading/", title: "Reading" },
+	colophon: { href: () => "/colophon/", title: "Colophon" },
+	rss: { href: () => "/rss.xml", title: "RSS" },
+} as const;
 
-export { ROUTE_IDS, ROUTES };
+export { ROUTES };

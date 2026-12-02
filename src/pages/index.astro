@@ -1,156 +1,191 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 
-import CallToAction from "../components/CallToAction.astro";
-
-import ContactCTA from "../components/ContactCTA.astro";
-import Grid from "../components/Grid.astro";
-import Hero from "../components/Hero.astro";
-import Icon from "../components/Icon.astro";
-import Pill from "../components/Pill.astro";
-import PortfolioPreview from "../components/PortfolioPreview.astro";
-import Skills from "../components/Skills.astro";
-
+import DraftBadge from "../components/DraftBadge.astro";
+import EntryRow from "../components/EntryRow.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import {
-    awardsChronological,
-    basics,
-    name,
-    publicationsChronological,
-    workChronological,
-} from "../variables";
-
+import { SHOW_DRAFTS, isVisible } from "../lib/drafts";
+import { getWork } from "../lib/work";
 import { ROUTES } from "../routes";
+import { formatMonth, readingTime } from "../utils";
+import { basics, email, profiles } from "../variables";
 
-const MAX_PROJECTS = 4;
-const MAX_PUBLICATIONS = 4;
-const MAX_AWARDS = 2;
-const MAX_ROLES = 3;
+// Page copy lives in src/content/pages/home.md
+const home = (await getEntry("pages", "home"))!;
+if (home.data.draft && !SHOW_DRAFTS) return Astro.rewrite("/404");
+const { hero, currently, contact, workLabel, notesLabel } = home.data;
 
-const projects = (await getCollection("work"))
-    .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-    .slice(0, MAX_PROJECTS);
+const work = (await getWork()).filter((w) => w.featured).slice(0, 3);
 
-const rolePills = Array.from(
-    new Set(workChronological.map((item) => item.position)),
-).slice(0, MAX_ROLES);
+const writing = (await getCollection("writing", ({ data }) => isVisible(data.draft)))
+	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+	.slice(0, 3);
 
-const mentions = [
-    ...publicationsChronological.slice(0, MAX_PUBLICATIONS).map((item) => ({
-        label: item.publisher || item.name,
-        href: item.url || ROUTES.publications.href(),
-    })),
-    ...awardsChronological.slice(0, MAX_AWARDS).map((item) => ({
-        label: item.awarder,
-        href: ROUTES.awards.href(),
-    })),
-].filter((item) => Boolean(item.label));
+const github = profiles.find((p) => p.network.toLowerCase() === "github");
 ---
 
 <BaseLayout>
-    <div class="stack gap-20 lg:gap-48">
-        <div class="wrapper stack gap-8 lg:gap-20">
-            <header
-                class="flex flex-col items-center gap-8 md:grid md:grid-cols-10 md:gap-[3.75rem] md:px-10"
-            >
-                <div class="md:col-span-6">
-                    <Hero
-                        title={`Hello, I'm ${name}`}
-                        tagline={basics.summary}
-                        align="start"
-                    >
-                        <div class="hidden gap-2 md:mt-2 md:flex">
-                            {
-                                rolePills.map((role, index) => (
-                                    <Pill>
-                                        <Icon
-                                            icon={
-                                                [
-                                                    "code",
-                                                    "microphone-stage",
-                                                    "pencil-line",
-                                                ][index] as
-                                                    | "code"
-                                                    | "microphone-stage"
-                                                    | "pencil-line"
-                                            }
-                                            size="1.33em"
-                                        />
-                                        {role}
-                                    </Pill>
-                                ))
-                            }
-                        </div>
-                    </Hero>
-                </div>
+	<div class="shell home">
+		<!-- Intro -->
+		<header class="intro">
+			<DraftBadge draft={home.data.draft} />
+			<p class="eyebrow">{basics.label}</p>
+			<h1>{hero}</h1>
+			<p class="lede measure">{basics.summary}</p>
+			<p class="links">
+				<a href={`mailto:${email}`}>Email</a>
+				{github && <a href={github.url} rel="me">GitHub</a>}
+				<a href={ROUTES.resume.href()}>Résumé</a>
+			</p>
+		</header>
 
-                <img
-                    class="block w-full max-w-[32rem] rounded-3xl object-cover object-top shadow-[var(--shadow-md)] [aspect-ratio:5/4] md:col-span-4 md:max-w-none md:min-w-[20rem] md:rounded-[4.5rem] md:[aspect-ratio:3/4]"
-                    alt={`${name} portrait`}
-                    width="480"
-                    height="620"
-                    src={basics.image}
-                />
-            </header>
+		<!-- Currently -->
+		{
+			currently && (
+				<section class="currently" aria-labelledby="currently-h">
+					<p class="eyebrow" id="currently-h">
+						Currently
+					</p>
+					<p class="measure">{currently}</p>
+				</section>
+			)
+		}
 
-            <Skills />
-        </div>
+		<!-- Selected work -->
+		<section aria-labelledby="work-h">
+			<div class="section-head">
+				<p class="eyebrow" id="work-h">{workLabel}</p>
+				<a class="more" href={ROUTES.work.href()}>All work →</a>
+			</div>
+			<ul class="rule-list">
+				{
+					work.map((item, i) => (
+						<EntryRow
+							href={ROUTES.workEntry.href(item.id)}
+							index={i + 1}
+							title={item.title}
+							description={item.summary}
+							meta={[
+								item.start ? formatMonth(new Date(item.start)) : null,
+								item.org,
+							]
+								.filter(Boolean)
+								.join(" · ")}
+							tags={item.tags}
+							draft={item.draft}
+						/>
+					))
+				}
+			</ul>
+		</section>
 
-        <main class="wrapper stack gap-20 lg:gap-48">
-            <section class="section with-background with-cta">
-                <header class="section-header stack gap-2 lg:gap-4">
-                    <h3>Selected Work</h3>
-                    <p>
-                        Project highlights pulled directly from my resume,
-                        focused on reusable frontend architecture and
-                        research-driven product work.
-                    </p>
-                </header>
+		<!-- Field notes -->
+		<section aria-labelledby="notes-h">
+			<div class="section-head">
+				<p class="eyebrow" id="notes-h">{notesLabel}</p>
+				<a class="more" href={ROUTES.notes.href()}>All notes →</a>
+			</div>
+			<ul class="rule-list">
+				{
+					writing.map((entry, i) => (
+						<EntryRow
+							href={ROUTES.noteEntry.href(entry.id)}
+							index={i + 1}
+							title={entry.data.title}
+							description={entry.data.description}
+							meta={[
+								formatMonth(entry.data.publishDate),
+								readingTime(entry.body)
+									? `${readingTime(entry.body)} min read`
+									: null,
+							]
+								.filter(Boolean)
+								.join(" · ")}
+							tags={entry.data.tags}
+							draft={entry.data.draft}
+						/>
+					))
+				}
+			</ul>
+		</section>
 
-                <div class="gallery">
-                    <Grid variant="offset">
-                        {
-                            projects.map((project) => (
-                                <li>
-                                    <PortfolioPreview project={project} />
-                                </li>
-                            ))
-                        }
-                    </Grid>
-                </div>
-
-                <div class="cta">
-                    <CallToAction href="/work/">
-                        View All
-                        <Icon icon="arrow-right" size="1.2em" />
-                    </CallToAction>
-                </div>
-            </section>
-
-            <section class="section with-background bg-variant">
-                <header class="section-header stack gap-2 lg:gap-4">
-                    <h3>Publications & Recognition</h3>
-                    <p>
-                        A quick snapshot of conferences, publishers, and
-                        organizations connected to recent publications and
-                        awards.
-                    </p>
-                </header>
-
-                <div class="gallery">
-                    <Grid variant="small">
-                        {
-                            mentions.slice(0, 5).map((mention) => (
-                                <li class="mention-card">
-                                    <a href={mention.href}>{mention.label}</a>
-                                </li>
-                            ))
-                        }
-                    </Grid>
-                </div>
-            </section>
-        </main>
-
-        <ContactCTA />
-    </div>
+		<!-- Contact -->
+		{
+			contact && (
+				<section class="contact" aria-labelledby="contact-h">
+					<h2 id="contact-h">{contact.heading}</h2>
+					<p class="measure">{contact.body}</p>
+					<p class="links">
+						<a href={`mailto:${email}`}>{email}</a>
+					</p>
+				</section>
+			)
+		}
+	</div>
 </BaseLayout>
+
+<style>
+	.home {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(3rem, 8vw, 6rem);
+		padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 6rem);
+	}
+
+	.intro h1 {
+		margin: 0.6rem 0 1.1rem;
+		max-width: 22ch;
+	}
+
+	.lede {
+		font-size: var(--text-lg);
+		color: var(--fg-muted);
+		line-height: 1.55;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem;
+		margin-top: 1.5rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+	}
+
+	.currently {
+		border-block: 1px solid var(--rule);
+		padding-block: 1.6rem;
+	}
+
+	.currently p:last-child {
+		margin-top: 0.5rem;
+		color: var(--fg-muted);
+	}
+
+	.section-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.more {
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		text-decoration: none;
+		color: var(--fg-muted);
+	}
+
+	.more:hover {
+		color: var(--accent);
+	}
+
+	.contact h2 {
+		margin-bottom: 0.75rem;
+	}
+
+	.contact p {
+		color: var(--fg-muted);
+	}
+</style>

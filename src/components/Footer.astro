@@ -1,76 +1,118 @@
 ---
-import { profiles, name, location } from "../variables";
-import Icon from "./Icon.astro";
+import { FOOTER_LINKS, SITE, SOCIALS } from "../config";
 
-const currentYear = new Date().getFullYear();
+const year = new Date().getFullYear();
 ---
 
-<footer>
-	<div class="group">
-		<p>
-			Designed & Developed in {location.region} with <a
-				href="https://astro.build/">Astro</a
-			>
-			<Icon icon="rocket-launch" size="1.2em" />
-		</p>
-		<p>&copy; {currentYear} {name}</p>
+<footer class="site-footer">
+	<div class="shell inner">
+		<div class="left">
+			<p class="colophon">
+				<span>© {year} {SITE.name}</span>
+				<span class="dot" aria-hidden="true">·</span>
+				<span>Built with {SITE.builtWith}</span>
+			</p>
+			<p class="signoff">{SITE.signOff}</p>
+		</div>
+		<nav class="right" aria-label="Footer">
+			<ul class="footer-links">
+				{
+					FOOTER_LINKS.map((l) => (
+						<li>
+							<a href={l.href}>{l.label}</a>
+						</li>
+					))
+				}
+			</ul>
+			<ul class="socials">
+				{
+					SOCIALS.map((s) => (
+						<li>
+							<a
+								href={s.href}
+								rel={s.href.startsWith("http") ? "me" : undefined}
+							>
+								{s.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
 	</div>
-	<p class="socials">
-		{profiles.map(({ network, url }) => <a href={url}>{network}</a>)}
-	</p>
 </footer>
+
 <style>
-	footer {
-		display: flex;
-		flex-direction: column;
-		gap: 3rem;
+	.site-footer {
 		margin-top: auto;
-		padding: 3rem 2rem 3rem;
-		text-align: center;
-		color: var(--gray-400);
-		font-size: var(--text-sm);
+		border-top: 1px solid var(--rule);
 	}
 
-	footer a {
-		color: var(--gray-400);
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
-	}
-
-	footer a:hover,
-	footer a:focus {
-		text-decoration-color: currentColor;
-	}
-
-	.group {
+	.inner {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		gap: 1.1rem;
+		padding-block: 1.75rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--fg-faint);
 	}
 
+	.colophon {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0;
+	}
+
+	.signoff {
+		margin: 0.3rem 0 0;
+		font-family: var(--font-display);
+		font-size: var(--text-base);
+		font-style: italic;
+		color: var(--fg-muted);
+	}
+
+	.dot {
+		opacity: 0.5;
+	}
+
+	.right {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+
+	.footer-links,
 	.socials {
 		display: flex;
-		justify-content: center;
-		gap: 1rem;
 		flex-wrap: wrap;
+		gap: 1.1rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
 
-	@media (min-width: 50em) {
-		footer {
+	.footer-links a,
+	.socials a {
+		color: var(--fg-muted);
+		text-decoration: none;
+	}
+
+	.footer-links a:hover,
+	.socials a:hover {
+		color: var(--accent);
+	}
+
+	@media (min-width: 46em) {
+		.inner {
 			flex-direction: row;
 			justify-content: space-between;
-			padding: 2.5rem 5rem;
+			align-items: flex-start;
 		}
 
-		.group {
-			flex-direction: row;
-			gap: 1rem;
-			flex-wrap: wrap;
-		}
-
-		.socials {
-			justify-content: flex-end;
+		.right {
+			align-items: flex-end;
 		}
 	}
 </style>

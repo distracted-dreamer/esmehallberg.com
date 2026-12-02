@@ -1,0 +1,12 @@
+---
+/**
+ * A Tufte-style margin note for essays. Renders a small numbered marker inline
+ * and floats the note into the right margin on wide screens; on narrow screens
+ * it reads as a parenthetical aside. Styles live in `global.css` under `.prose`.
+ */
+---
+
+<span class="sidenote">
+	<span class="sidenote-ref" aria-hidden="true"></span>
+	<span class="sidenote-body" role="note"><slot /></span>
+</span>

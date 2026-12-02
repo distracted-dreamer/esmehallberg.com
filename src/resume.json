@@ -1,15 +1,15 @@
 {
     "meta": {
         "theme": "desert-modern",
-        "version": "v1.0.0",
-        "lastModified": "2026-08-22T22:51:02+0000"
+        "version": "v1.1.0",
+        "lastModified": "2026-12-02T00:00:00+0000"
     },
     "basics": {
-        "name": "Esmé Kelley",
-        "label": "Frontend-Focused Research Engineer",
+        "name": "Esmé Hallberg",
+        "label": "Software Engineer: Human-AI Interaction & Platform",
         "image": "https://gravatar.com/avatar/d14d1f7bf9a73beb5414fa3cd69f39395f32e322b199d4813c5b79166d21df70?size=512",
-        "summary": "Frontend-focused research engineer with 5+ years of experience creating user-centered digital platforms, HCI-informed workflows, and reusable frontend systems. Brings together React and TypeScript development, applied research, and product leadership to improve scientific and engineering tools.",
-        "email": "esmekelley.elephant491@passmail.net",
+        "summary": "Software engineer with 5+ years building modular platform software, reusable APIs, and hardware-integrated systems. Designs and builds React/TypeScript interfaces for retrieval-augmented and LLM-backed tools, pairing .NET services and applied HCI research to make AI-assisted workflows fit the people who use them.",
+        "email": "esmehallberg.work175@passmail.net",
         "location": {
             "region": "Minnesota",
             "countryCode": "US",
@@ -60,11 +60,13 @@
             "position": "Software Mentor",
             "url": "https://team3100.com/",
             "startDate": "2026-01-12",
-            "summary": "Mentor a 2-4 student software subteam within a 15-30 student FIRST Robotics team through robot build, testing, and competition seasons.",
+            "summary": "Mentor the software subteam (2-4 students) on a 15-30 member FIRST Robotics team through a full build and competition season.",
             "highlights": [
-                "Advise Java and WPILib development, with an emphasis on modular architecture for a student-built competition robot",
-                "Introduced Gitflow concepts and sequence and class diagrams to bring structure to an initially ad hoc codebase",
-                "Help the team adopt stronger testing and CI practices while supporting regional and World Championship competitions"
+                "Write and tune robot control code for the intake, flywheel, and indexer subsystems, including feedforward and PID loops",
+                "Coach students on modular architecture, code review, and debugging, replacing an ad-hoc codebase with a structured one",
+                "Set up Gitflow, sequence and class diagrams, and automated testing with CI",
+                "Support the team through regional and World Championship competitions",
+                "Volunteered over 100 hours through 3M's volunteer program during the season, including team grant registration and a team-website rework"
             ]
         }
     ],
@@ -78,7 +80,7 @@
             "startDate": "2020-05-01",
             "endDate": "2022-09-01",
             "courses": [
-                "Thesis: Evaluation of MolCog Software and NUPACK Integration — integrated NUPACK into a 3D molecular-design interface and led a 48-participant comparative study of productivity, errors, learning, and user experience"
+                "Thesis: Evaluation of MolCog Software and NUPACK Integration. Integrated NUPACK into a 3D molecular-design interface and led a 48-participant comparative study of productivity, errors, learning, and user experience"
             ]
         },
         {
@@ -94,10 +96,14 @@
     "work": [
         {
             "highlights": [
-                "Create digital workflows for CRDP material scientists and application engineers, including sample tracking, lineage visualization, and spreadsheet-to-GEMD transformation and validation",
+                "Delivered the frontend for two internal retrieval-augmented assistants (a document-analysis chat assistant and a patent-research assistant), including the core chat experience, inline citations, and in-app feedback; the assistants reached an estimated 700 users and saved an estimated 4,200 hours",
                 "Contribute React and TypeScript interfaces to R&D Central, a centralized monorepo for literature and document-analysis retrieval-augmented generation (RAG) applications and project file and metadata management",
-                "Established an accessible shared React component library with Figma design foundations, Storybook documentation, production components, and frontend standards; 3+ CRDP teams are testing early adoption",
-                "Deliver tested frontend applications and reusable platform capabilities with React, TypeScript, Tailwind CSS, Vite, Playwright, GitHub Actions, and GitHub Copilot"
+                "Coordinate multi-service data flows in R&D Central across four backend APIs that transform engineer input into standard GEMD through an LLM pipeline",
+                "Led the UX for correcting LLM-mapped GEMD data and built an upload and confirmation flow plus a management interface for listing, viewing, and editing GEMD data",
+                "Create digital workflows for CRDP material scientists and application engineers, including sample tracking, lineage visualization, and spreadsheet-to-GEMD transformation and validation",
+                "Took a data-lineage application from an early MVP to a working platform integration with alias search and management, an official SDK migration, and an interactive lineage graph with saved layout preferences; shared ID utilities keep behavior consistent across R&D Central apps",
+                "Established an accessible shared React component library with Figma design foundations, Storybook documentation, production components, and frontend standards; used by six applications and adopted by multiple teams",
+                "Deliver tested frontend applications and reusable platform capabilities with React, TypeScript, Tailwind CSS, Vite, Playwright, GitHub Actions, and GitHub Copilot, shipping an estimated 41 tagged releases and coordinating with the backend team to minimize downtime"
             ],
             "company": "3M",
             "name": "3M",
@@ -108,8 +114,8 @@
         },
         {
             "highlights": [
-                "Directed a five-developer modernization initiative for GEMD-based materials and process tracking used by adhesives application engineers in South Korea",
-                "Managed backlog priorities, sprint planning and refinement, user-feedback sessions, stakeholder coordination, and product and UX decisions from December 2022 through July 2023",
+                "Directed a five-developer modernization initiative for GEMD-based materials and process tracking used by adhesives application engineers in Asia",
+                "Managed backlog priorities, sprint planning and refinement, user-feedback sessions, and coordination with engineering, product, and design teams from December 2022 through July 2023",
                 "Extended the GEMD schema to better represent materials and process information"
             ],
             "company": "3M",
@@ -122,7 +128,9 @@
         },
         {
             "highlights": [
-                "Integrated reinforcement learning into a Unity simulation to evaluate optimal alert modalities"
+                "Built a stateful .NET Core REST API that exposed an internal reinforcement-learning algorithm as a reusable library for other C# projects",
+                "Drove a multimodal alertness study on a simulated factory line, comparing visual cues (flashing lights and indicators) with haptic cues (vibration) to measure how quickly workers responded",
+                "Integrated the service with a Unity/C# simulation so the model could select each next input mode and reach a result in fewer trials"
             ],
             "company": "3M",
             "name": "3M",
@@ -134,6 +142,8 @@
         },
         {
             "highlights": [
+                "Wrote software to control automated classroom camera recording for the TEACHActive research platform",
+                "Integrated Leap Motion hand tracking with an HTC Vive headset to bring tracked hands into a Unity simulation ahead of native headset support",
                 "Used HTC Vive and Unity to create a mixed-reality learning environment with greater speed and fidelity",
                 "Built an educational review dashboard for Iowa State University instructors using an open-source computer-vision platform"
             ],
@@ -170,6 +180,15 @@
     ],
     "skills": [
         {
+            "name": "AI & Human-AI Interaction",
+            "keywords": [
+                "Retrieval-augmented generation (RAG)",
+                "AI application interfaces",
+                "LLM-assisted development",
+                "Human-AI interaction"
+            ]
+        },
+        {
             "name": "Languages",
             "keywords": [
                 "TypeScript",
@@ -177,13 +196,13 @@
                 "HTML",
                 "CSS",
                 "JSX/TSX",
-                "Bash/Shell",
-                "YAML",
-                "Markdown",
-                "SQL",
                 "C#",
                 "Java",
-                "Python"
+                "Python",
+                "Bash/Shell",
+                "SQL",
+                "YAML",
+                "Markdown"
             ]
         },
         {
@@ -208,9 +227,11 @@
                 "Tailwind CSS",
                 "Storybook",
                 "Node.js",
+                "Express",
                 "Remix",
                 "Astro",
                 "Client-side state management",
+                "WebSockets",
                 "Form development and validation",
                 "Data visualization"
             ]
@@ -224,25 +245,40 @@
                 "Accessibility and visual regression testing",
                 "Test automation",
                 "Git and GitHub",
+                "Self-hosted Git (Gitea) and CI/CD",
                 "GitHub Actions and CI/CD",
                 "Docker",
+                "Linux (NixOS) and Windows",
                 "Monorepo tooling",
                 "Code review"
             ]
         },
         {
-            "name": "Data, APIs & AI",
+            "name": "Data & APIs",
             "keywords": [
                 "REST API development and design",
+                ".NET Core REST API development",
+                "Stateful services and state machines",
+                "Event-driven design (WebSockets, server-sent events)",
                 "OpenAPI/Swagger",
                 "Relational database design and SQL",
                 "Data modeling and validation",
                 "JSON Schema and GEMD",
-                "Retrieval-augmented generation (RAG)",
-                "AI application interfaces",
-                "LLM-assisted development",
-                "Human-AI interaction",
                 "Data analysis"
+            ]
+        },
+        {
+            "name": "Hardware Integration & Embedded",
+            "keywords": [
+                "Hardware-in-the-loop (HIL) simulation",
+                "Digital twins",
+                "Raspberry Pi and GPIO",
+                "Serial and sensor I/O",
+                "Embedded firmware (Marlin)",
+                "MQTT",
+                "Robotics and control basics (FIRST / WPILib)",
+                "Computer vision",
+                "3D printing"
             ]
         },
         {
@@ -268,6 +304,7 @@
                 "Eye tracking",
                 "Unity simulation development",
                 "Virtual, augmented, and mixed reality",
+                "Leap Motion hand tracking",
                 "Research prototyping",
                 "3D printing"
             ]
@@ -319,6 +356,28 @@
     "projects": [
         {
             "keywords": [
+                "Digital twin",
+                "Hardware-in-the-loop",
+                "Raspberry Pi",
+                "Serial I/O",
+                "Unity",
+                "C#"
+            ],
+            "name": "Generator Operations Simulator (Hardware-in-the-Loop Digital Twin)",
+            "description": "Undergraduate research project building a hardware-in-the-loop training simulator for industrial generator operation, replacing a several-hundred-pound physical unit with a sensor-driven digital twin.",
+            "highlights": [
+                "Built a reduced-scale generator model on an aluminum-extrusion frame with a Raspberry Pi reading operator-input sensors and streaming them over a serial link",
+                "Implemented state management and simplified sensor I/O for the Unity/C# simulation, guiding users through the correct sequence to start and run the generator",
+                "Designed as a portable digital twin so the several-hundred-pound physical generator would not need to be transported for operator training"
+            ],
+            "roles": [],
+            "entity": "Iowa State University",
+            "type": "digital twin / hardware-in-the-loop simulator",
+            "startDate": "2019-01-01",
+            "endDate": "2019-12-01"
+        },
+        {
+            "keywords": [
                 "TypeScript",
                 "React",
                 "Figma",
@@ -330,8 +389,9 @@
             "description": "Accessible React component library for consistent internal interface development across CRDP.",
             "highlights": [
                 "Initiated the library and set its architecture, tooling, accessibility standards, and Figma design foundations",
-                "Created 30+ production components with Storybook documentation, testing workflows, and CI support",
-                "Enabled early adoption by 3+ CRDP teams, reducing duplicated frontend work and improving UI consistency"
+                "Created 30+ production components with Storybook documentation, testing workflows, and CI support; the library now backs six applications and has shipped 24 tagged releases",
+                "Reviewed and approved migrations of core components (Modal, Autocomplete, Select) to an accessible-primitives foundation built on React Aria",
+                "Contributed to an approved design-and-development-tools decision record and worked on porting the library to additional platforms"
             ],
             "roles": [],
             "entity": "CRDP",
@@ -400,7 +460,7 @@
             "publisher": "Iowa State University Virtual Reality Applications Center",
             "releaseDate": "2017-08-01",
             "url": "https://www.vrac.iastate.edu/wp-content/uploads/reu2017/CooLSLiCE_Paper.docx",
-            "summary": "Examines web and augmented-reality versions of a cyberlearning tool, evaluating how dynamic learning elements affect usability, motivation, and engineering students’ learning performance."
+            "summary": "Examines web and augmented-reality versions of a cyberlearning tool, evaluating how dynamic learning elements affect usability, motivation, and engineering students' learning performance."
         },
         {
             "name": "Web Design with Accessibility in Mind",
@@ -424,7 +484,7 @@
             "summary": "Presents a human-centered design process for TEACHActive, using personas, instructor interviews, and walkthroughs to develop a classroom-analytics feedback dashboard."
         },
         {
-            "name": "University Implementation of TEACHActive - An Automated Classroom Feedback System and Dashboard",
+            "name": "University Implementation of TEACHActive: An Automated Classroom Feedback System and Dashboard",
             "publisher": "2021 HFES 65th International Annual Meeting",
             "releaseDate": "2021-09-01",
             "url": "https://journals.sagepub.com/doi/pdf/10.1177/1071181321651186",

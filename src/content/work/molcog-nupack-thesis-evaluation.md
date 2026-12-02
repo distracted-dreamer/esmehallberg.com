@@ -1,21 +1,27 @@
 ---
-title: MolCog + NUPACK Thesis Evaluation
-publishDate: 2022-12-01 00:00:00
-img: /assets/work-molcog.jpg
-img_alt: Spiral galaxy image representing complex systems analysis and research workflows
-description: |
-  Integration of NUPACK into MolCog and a 48-participant comparative
-  study on productivity, learning, error rates, and user experience.
-tags:
-  - HCI Research
-  - Unity
-  - Experimental Design
+# Title, description, dates, keywords, highlights, and the thesis link all
+# come from the résumé item. Only the narrative below is authored.
+resumeRef: projects/evaluation-of-molcog-software-and-nupack-integration
+featured: true
+draft: true # unreviewed, dev-only until approved
 ---
 
-This master's thesis project integrated NUPACK DNA-origami analysis into MolCog, a 3D molecular-design interface.
+## The problem
 
-I designed and ran a 48-participant between-subjects study to compare integrated 3D workflows against a conventional 2D tool suite.
+Molecular design tools often split the work across a conventional 2D interface and separate analysis software. That forces researchers to hold spatial relationships in their head while they switch tools. It is a context switch that's easy to underestimate until you watch someone do it.
 
-The evaluation measured productivity, error patterns, conceptual learning, and qualitative user experience.
+## Approach
 
-Results suggested promise for productivity and learning in integrated 3D workflows while highlighting critical usability improvements needed for practical adoption.
+For my master's thesis I integrated NUPACK, a DNA-origami analysis package, directly into MolCog, an immersive 3D molecular-design interface, then put the result to the test:
+
+- **Built the integration.** NUPACK analysis surfaced inside the design environment rather than in a separate window.
+- **Designed a between-subjects study** with 48 participants comparing the integrated 3D workflow against a conventional 2D tool suite.
+- **Measured** productivity, errors, conceptual learning, and user experience.
+
+## Outcome
+
+The integrated 3D workflow showed promise for productivity and learning, while also surfacing specific user-experience problems that any molecular-design tool needs to solve. The findings were mixed and honest, which is usually a better result than a tidy one.
+
+## What I'd carry forward
+
+This project is where research and interface craft stopped being separate things for me. A good study tells you *what* to build; a good interface is how you find out whether it helps.

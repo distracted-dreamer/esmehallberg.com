@@ -1,0 +1,51 @@
+---
+import EntryRow from "../../components/EntryRow.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { SITE } from "../../config";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getWork } from "../../lib/work";
+import { ROUTES } from "../../routes";
+import { formatMonth } from "../../utils";
+
+const work = await getWork();
+---
+
+<BaseLayout
+	title={`Work · ${SITE.name}`}
+	description="Case studies drawn from the résumé: frontend platforms, design systems, and applied research."
+	path={ROUTES.work.href()}
+>
+	<div class="shell">
+		<PageHeader
+			eyebrow="Work"
+			title="Selected work"
+			lede="Projects and roles from my résumé, with notes on the problems and decisions behind them. Every entry links back to the résumé it came from."
+		/>
+		<ul class="rule-list">
+			{
+				work.map((item, i) => (
+					<EntryRow
+						href={ROUTES.workEntry.href(item.id)}
+						index={i + 1}
+						title={item.title}
+						description={item.summary}
+						meta={[
+							item.start ? formatMonth(new Date(item.start)) : null,
+							item.org,
+						]
+							.filter(Boolean)
+							.join(" · ")}
+						tags={item.tags}
+						draft={item.draft}
+					/>
+				))
+			}
+		</ul>
+	</div>
+</BaseLayout>
+
+<style>
+	.shell {
+		padding-bottom: clamp(3rem, 8vw, 6rem);
+	}
+</style>

@@ -1,0 +1,37 @@
+---
+interface Props {
+	/** Render the badge only when true. Draft entries are dev-only, so this is
+	 * almost always the entry's `draft` flag. */
+	draft?: boolean;
+	label?: string;
+}
+
+const { draft = false, label = "Draft" } = Astro.props;
+---
+
+{
+	draft && (
+		<span
+			class="draft-badge"
+			title="Unreviewed; hidden from the production build"
+		>
+			{label}
+		</span>
+	)
+}
+
+<style>
+	.draft-badge {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--accent);
+		background: color-mix(in oklab, var(--accent) 12%, transparent);
+		border: 1px dashed var(--accent);
+		border-radius: var(--radius);
+		padding: 0.12rem 0.5rem;
+		white-space: nowrap;
+	}
+</style>

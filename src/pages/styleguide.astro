@@ -1,0 +1,260 @@
+---
+// Dev-only design exploration board. Not linked from the site and marked
+// noindex. Delete once the direction is locked in.
+const PALETTES = [
+	{
+		id: "a",
+		name: "A — Warm paper + rust",
+		note: "Editorial warmth. Cream paper, near-black ink, single burnt-sienna accent.",
+		vars: {
+			bg: "#f6f2ea",
+			surface: "#fbf9f4",
+			ink: "#211d17",
+			muted: "#6b6252",
+			faint: "#968d7b",
+			rule: "#e0d8c8",
+			ruleStrong: "#cabfa9",
+			accent: "#9e3f16",
+			accentInk: "#fdfaf5",
+			mark: "#f2d9a7",
+		},
+		contrast: "accent on paper ≈ 5.9:1 · AA ✓",
+	},
+	{
+		id: "b",
+		name: "B — Ink + sage",
+		note: "Cooler, calmer. Soft green-grey paper, deep sage accent. Quiet and technical.",
+		vars: {
+			bg: "#f4f5f2",
+			surface: "#fafbf9",
+			ink: "#1b1f1c",
+			muted: "#5d665f",
+			faint: "#8a938b",
+			rule: "#dde2dc",
+			ruleStrong: "#c3ccc3",
+			accent: "#3f6149",
+			accentInk: "#f4f8f3",
+			mark: "#cfe0c4",
+		},
+		contrast: "accent on paper ≈ 6.3:1 · AA ✓",
+	},
+	{
+		id: "c",
+		name: "C — Blueprint",
+		note: "Engineering-blueprint lean. Cool paper, ink-blue accent. Reads as technical without being a terminal.",
+		vars: {
+			bg: "#f2f4f7",
+			surface: "#fafbfd",
+			ink: "#12161d",
+			muted: "#5a636f",
+			faint: "#8b93a0",
+			rule: "#d9dee6",
+			ruleStrong: "#bfc7d3",
+			accent: "#1d4ed8",
+			accentInk: "#f4f7ff",
+			mark: "#c9d8fb",
+		},
+		contrast: "accent on paper ≈ 6.1:1 · AA ✓",
+	},
+	{
+		id: "d",
+		name: "D — High-contrast Swiss",
+		note: "Most austere. Near-white, near-black, one fill of vermilion. Maximum type focus.",
+		vars: {
+			bg: "#fbfbfa",
+			surface: "#ffffff",
+			ink: "#0a0a0a",
+			muted: "#5c5c5c",
+			faint: "#8c8c8c",
+			rule: "#e3e3e0",
+			ruleStrong: "#c9c9c4",
+			accent: "#bc3a12",
+			accentInk: "#fff8f4",
+			mark: "#f6d3c0",
+		},
+		contrast: "accent on paper ≈ 5.4:1 · AA ✓",
+	},
+];
+
+const TYPES = [
+	{
+		id: "p1",
+		name: "P1 — Fraunces + IBM Plex",
+		note: "Warm editorial display over a warm technical sans/mono. Characterful, human.",
+		display: '"Fraunces", ui-serif, Georgia, serif',
+		body: '"IBM Plex Sans", system-ui, sans-serif',
+		mono: '"IBM Plex Mono", ui-monospace, monospace',
+		displayWeight: 460,
+	},
+	{
+		id: "p2",
+		name: "P2 — IBM Plex family",
+		note: "One family throughout (Serif display + Sans + Mono). Coherent, engineering-desk feel.",
+		display: '"IBM Plex Serif", Georgia, serif',
+		body: '"IBM Plex Sans", system-ui, sans-serif',
+		mono: '"IBM Plex Mono", ui-monospace, monospace',
+		displayWeight: 500,
+	},
+	{
+		id: "p3",
+		name: "P3 — Space Grotesk + Inter Tight",
+		note: "Modern technical. Grotesk display, tight neutral body. Crisp, current, less warm.",
+		display: '"Space Grotesk", system-ui, sans-serif',
+		body: '"Inter Tight", system-ui, sans-serif',
+		mono: '"JetBrains Mono", ui-monospace, monospace',
+		displayWeight: 500,
+	},
+];
+
+const swatchKeys = ["bg", "surface", "ink", "muted", "rule", "ruleStrong", "accent", "mark"] as const;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Design exploration — esmehallberg.com</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			* { box-sizing: border-box; }
+			body {
+				margin: 0;
+				background: #eceae4;
+				color: #2a2a2a;
+				font-family: "IBM Plex Sans", system-ui, sans-serif;
+				line-height: 1.6;
+			}
+			.page { max-width: 78rem; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+			.page > header h1 { font-family: "Fraunces", serif; font-weight: 500; font-size: 2.4rem; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+			.page > header p { color: #5c5c5c; max-width: 62ch; margin: 0; }
+			.eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: #8a8a84; margin: 0; }
+			section { margin-top: 4rem; }
+			section > h2 { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: #6a6a64; border-bottom: 1px solid #cfcdc6; padding-bottom: 0.6rem; margin: 0 0 1.5rem; }
+			.grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+			@media (min-width: 60em) { .grid { grid-template-columns: 1fr 1fr; } }
+
+			/* Palette card */
+			.card {
+				background: var(--surface);
+				color: var(--ink);
+				border: 1px solid var(--rule);
+				border-radius: 12px;
+				padding: 1.6rem;
+			}
+			.card h3 { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.35rem; margin: 0 0 0.2rem; color: var(--ink); }
+			.card .note { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.1rem; }
+			.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 1.2rem; }
+			.sw { border-radius: 6px; height: 52px; border: 1px solid rgba(0,0,0,0.08); display: flex; align-items: flex-end; padding: 5px 6px; font-family: "IBM Plex Mono", monospace; font-size: 0.6rem; }
+			.mock { border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+			.mock .mrow { display: flex; justify-content: space-between; align-items: baseline; font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: var(--muted); margin-bottom: 1rem; }
+			.mock .mname { font-family: "Fraunces", serif; font-size: 1.1rem; color: var(--ink); }
+			.mock h4 { font-family: "Fraunces", serif; font-weight: 460; font-size: 1.9rem; line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 0.6rem; color: var(--ink); }
+			.mock p { margin: 0 0 0.9rem; color: var(--ink); }
+			.mock a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+			.mock .row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+			.btn { background: var(--accent); color: var(--accentInk); border-radius: 5px; padding: 0.4rem 0.85rem; font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; }
+			.tagx { border: 1px solid var(--ruleStrong); border-radius: 5px; padding: 0.15rem 0.5rem; font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--muted); }
+			.contrast { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--muted); margin-top: 0.9rem; }
+
+			/* Type specimens */
+			.spec { border: 1px solid #d8d5ce; border-radius: 12px; padding: 1.6rem; background: #faf9f6; }
+			.spec h3 { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: #7a7a74; margin: 0 0 0.2rem; }
+			.spec .tnote { color: #6a6a64; font-size: 0.92rem; margin: 0 0 1.2rem; }
+			.spec .big { font-family: var(--display); font-weight: var(--dw); font-size: 3rem; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 0.4rem; color: #1c1c1c; }
+			.spec .sub { font-family: var(--display); font-weight: var(--dw); font-size: 1.6rem; margin: 0 0 0.9rem; color: #2a2a2a; }
+			.spec p { font-family: var(--body); font-size: 1rem; color: #333; margin: 0 0 0.7rem; }
+			.spec .meta { font-family: var(--mono); font-size: 0.78rem; color: #7a7a74; }
+		</style>
+	</head>
+	<body>
+		<div class="page">
+			<header>
+				<p class="eyebrow">Design exploration · not part of the site</p>
+				<h1>Color &amp; type directions</h1>
+				<p>
+					Four palettes and three type pairings, rendered live. Same layout
+					in each so you're judging color/type, not structure. Pick a
+					palette and a pairing (mix-and-match is fine) and I'll wire the
+					real site to them.
+				</p>
+			</header>
+
+			<section>
+				<h2>Palettes (light)</h2>
+				<div class="grid">
+					{
+						PALETTES.map((p) => (
+							<article
+								class="card"
+								style={Object.entries(p.vars)
+									.map(([k, v]) => `--${k}:${v};`)
+									.join("")}
+							>
+								<h3>{p.name}</h3>
+								<p class="note">{p.note}</p>
+								<div class="swatches">
+									{swatchKeys.map((k) => (
+										<div
+											class="sw"
+											style={`background:${p.vars[k]};color:${["bg", "surface", "mark"].includes(k) ? p.vars.ink : p.vars.surface}`}
+										>
+											{k}
+										</div>
+									))}
+								</div>
+								<div class="mock">
+									<div class="mrow">
+										<span class="mname">Esmé Hallberg</span>
+										<span>work · writing · about</span>
+									</div>
+									<h4>Accessible interfaces, research-informed.</h4>
+									<p>
+										A single deliberate accent, warm paper, and mono
+										labels carrying the structure. <a href="#">A text link</a> reads clearly without shouting.
+									</p>
+									<div class="row">
+										<span class="btn">Read the notes</span>
+										<span class="tagx">typescript</span>
+										<span class="tagx">design systems</span>
+									</div>
+								</div>
+								<p class="contrast">{p.contrast}</p>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<section>
+				<h2>Type pairings</h2>
+				<div class="grid">
+					{
+						TYPES.map((t) => (
+							<article
+								class="spec"
+								style={`--display:${t.display};--body:${t.body};--mono:${t.mono};--dw:${t.displayWeight}`}
+							>
+								<h3>{t.name}</h3>
+								<p class="tnote">{t.note}</p>
+								<p class="big">Quiet interfaces, built with care.</p>
+								<p class="sub">A frontend-focused research engineer</p>
+								<p>
+									The quick brown fox jumps over the lazy dog. 0123456789 —
+									the body face carries long-form reading and UI copy.
+								</p>
+								<p class="meta">2026 · case study · 8 min read</p>
+							</article>
+						))
+					}
+				</div>
+			</section>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,128 @@
+---
+import DraftBadge from "./DraftBadge.astro";
+import Tag from "./Tag.astro";
+
+interface Props {
+	href: string;
+	index: number;
+	title: string;
+	description: string;
+	/** Mono meta line, e.g. "Mar 2026 · 6 min read". */
+	meta: string;
+	tags?: string[];
+	/** Show a dev-only "Draft" badge (draft entries are excluded in prod). */
+	draft?: boolean;
+}
+
+const { href, index, title, description, meta, tags = [], draft = false } = Astro.props;
+const num = String(index).padStart(2, "0");
+---
+
+<li class="entry">
+	<a class="entry-link" href={href}>
+		<span class="idx" aria-hidden="true">{num}</span>
+		<span class="body">
+			<span class="title-row">
+				<span class="title">{title}</span>
+				<DraftBadge draft={draft} />
+			</span>
+			<span class="desc">{description}</span>
+			<span class="meta">
+				<span class="date">{meta}</span>
+				{
+					tags.length > 0 && (
+						<span class="tags">
+							{tags.slice(0, 3).map((t) => (
+								<Tag label={t} />
+							))}
+						</span>
+					)
+				}
+			</span>
+		</span>
+	</a>
+</li>
+
+<style>
+	.entry-link {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.5rem 1.25rem;
+		align-items: baseline;
+		padding-block: 1.6rem;
+		text-decoration: none;
+		color: inherit;
+	}
+
+	.idx {
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		color: var(--fg-faint);
+		font-variant-numeric: tabular-nums;
+		padding-top: 0.15em;
+	}
+
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+
+	.title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+	}
+
+	.title {
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+		font-weight: 500;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+		color: var(--fg);
+	}
+
+	.desc {
+		color: var(--fg-muted);
+		max-width: 58ch;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+		margin-top: 0.35rem;
+	}
+
+	.date {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--fg-faint);
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+	}
+
+	.entry-link:hover .title,
+	.entry-link:focus-visible .title {
+		color: var(--accent);
+	}
+
+	@media (min-width: 46em) {
+		.entry-link {
+			grid-template-columns: 3rem 1fr;
+			gap: 1.5rem;
+			padding-block: 1.9rem;
+		}
+
+		.title {
+			font-size: var(--text-2xl);
+		}
+	}
+</style>

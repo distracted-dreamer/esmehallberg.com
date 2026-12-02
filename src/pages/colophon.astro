@@ -1,0 +1,85 @@
+---
+import { getEntry, render } from "astro:content";
+
+import DraftBadge from "../components/DraftBadge.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE } from "../config";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SHOW_DRAFTS } from "../lib/drafts";
+import { ROUTES } from "../routes";
+
+// Page copy lives in src/content/pages/colophon.md
+const page = (await getEntry("pages", "colophon"))!;
+if (page.data.draft && !SHOW_DRAFTS) return Astro.rewrite("/404");
+const { Content } = await render(page);
+const { eyebrow, title, lede } = page.data;
+---
+
+<BaseLayout
+	title={`Colophon · ${SITE.name}`}
+	description={lede ?? "How and why this site is built."}
+	path={ROUTES.colophon.href()}
+>
+	<div class="shell colophon">
+		<PageHeader eyebrow={eyebrow} title={title ?? "Colophon"} lede={lede} />
+
+		<DraftBadge draft={page.data.draft} />
+
+		<div class="body">
+			<Content />
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.colophon {
+		padding-bottom: clamp(3rem, 8vw, 6rem);
+	}
+
+	.body {
+		max-width: var(--measure);
+		color: var(--fg-muted);
+	}
+
+	.body :global(h2) {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		color: var(--fg-faint);
+		font-weight: 500;
+		margin-top: 2.25rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.body :global(h2:first-child) {
+		margin-top: 0;
+	}
+
+	.body :global(p) {
+		margin-top: 1rem;
+	}
+
+	.body :global(strong) {
+		color: var(--fg);
+	}
+
+	.body :global(ul) {
+		list-style: none;
+		margin-top: 1rem;
+		padding: 0;
+	}
+
+	.body :global(li) {
+		position: relative;
+		padding-inline-start: 1.2rem;
+		margin-top: 0.55rem;
+	}
+
+	.body :global(li::before) {
+		content: "·";
+		position: absolute;
+		left: 0;
+		color: var(--fg-faint);
+	}
+</style>

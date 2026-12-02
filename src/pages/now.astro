@@ -1,0 +1,80 @@
+---
+import { getEntry, render } from "astro:content";
+
+import DraftBadge from "../components/DraftBadge.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE } from "../config";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SHOW_DRAFTS } from "../lib/drafts";
+import { ROUTES } from "../routes";
+import { email } from "../variables";
+
+// Page copy lives in src/content/pages/now.md
+const page = (await getEntry("pages", "now"))!;
+if (page.data.draft && !SHOW_DRAFTS) return Astro.rewrite("/404");
+const { Content } = await render(page);
+const { eyebrow, title, updated } = page.data;
+---
+
+<BaseLayout
+	title={`Now · ${SITE.name}`}
+	description={`What ${SITE.name} is focused on at the moment.`}
+	path={ROUTES.now.href()}
+>
+	<div class="shell now">
+		<PageHeader
+			eyebrow={eyebrow}
+			title={title ?? "Now"}
+			lede={`A snapshot of my focus as of ${updated}. Inspired by the /now page movement.`}
+		>
+			<DraftBadge draft={page.data.draft} />
+		</PageHeader>
+
+		<div class="entries">
+			<Content />
+		</div>
+
+		<p class="cta">
+			Curious about any of this? <a href={`mailto:${email}`}>Say hello</a> or
+			see the <a href={ROUTES.resume.href()}>résumé</a>.
+		</p>
+	</div>
+</BaseLayout>
+
+<style>
+	.now {
+		padding-bottom: clamp(3rem, 8vw, 6rem);
+	}
+
+	.entries :global(h2) {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		color: var(--fg-faint);
+		font-weight: 500;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--rule);
+		margin-bottom: 0.75rem;
+	}
+
+	.entries :global(h2:first-child) {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.entries :global(p) {
+		color: var(--fg-muted);
+	}
+
+	.entries :global(p + p) {
+		margin-top: 0.75rem;
+	}
+
+	.cta {
+		margin-top: 3rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		color: var(--fg-faint);
+	}
+</style>

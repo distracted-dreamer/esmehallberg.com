@@ -1,0 +1,34 @@
+---
+title: "Interfaces for systems that aren't sure"
+description: When the underlying model is probabilistic, the interface's job changes from giving answers to helping people judge how much to trust it.
+publishDate: 2026-01-20
+tags:
+  - human-AI interaction
+  - RAG
+  - interface design
+draft: true # unreviewed, dev-only until approved
+---
+
+import Sidenote from "../../components/Sidenote.astro";
+
+Most interfaces I've built had a simple contract: the user does a thing, the software does the thing. Retrieval-augmented and LLM-backed features break that contract.<Sidenote>The happy path is the easy part to design; the distribution of failures is where the real work is.</Sidenote> The system *usually* does the thing, and the interesting design problem is what happens the rest of the time.
+
+## Legibility over confidence
+
+The temptation with AI features is to present output as if it were certain: a clean answer, a confident summary. But a clean surface over an uncertain system teaches users the wrong lesson: that they can stop checking. The first time it's wrong, the cost is their trust in the whole tool.
+
+Better to show the seams. Where did this come from? What was retrieved, and what was generated? What's missing?
+
+## Distinguish retrieval from generation
+
+In R&D Central, one of the things that mattered most was making it obvious which parts of a result were *pulled from a source* and which were *written by a model*. Those two things deserve different levels of trust, and an interface that blurs them is misleading the user.
+
+Designing for that distinction means thinking about citation, provenance, and the visual weight of generated text, not only the happy path where the answer is right.
+
+## Design the failure mode first
+
+With deterministic software, the empty state is an edge case. With probabilistic systems, uncertainty is the normal state. So I design the "I'm not sure" and "here are three possibilities" cases before the success case, because they're where the product either earns trust or loses it.
+
+## The open question
+
+I don't think we've landed on the right interaction vocabulary for uncertainty yet. Progress bars, confidence scores, and "AI is thinking…" are all approximations of a thing we can feel but haven't named. That gap is the most interesting design problem I know right now, and it's why the HCI background still pays off.

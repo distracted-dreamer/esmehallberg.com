@@ -1,0 +1,87 @@
+---
+import { getEntry } from "astro:content";
+
+import DraftBadge from "../components/DraftBadge.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE } from "../config";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SHOW_DRAFTS } from "../lib/drafts";
+import { ROUTES } from "../routes";
+
+// Page copy lives in src/content/pages/reading.md
+const page = (await getEntry("pages", "reading"))!;
+if (page.data.draft && !SHOW_DRAFTS) return Astro.rewrite("/404");
+const { eyebrow, title, lede, shelf } = page.data;
+---
+
+<BaseLayout
+	title={`Reading · ${SITE.name}`}
+	description={lede ?? "Books and writing that shape how I build interfaces."}
+	path={ROUTES.reading.href()}
+>
+	<div class="shell reading">
+		<PageHeader eyebrow={eyebrow} title={title ?? "Reading"} lede={lede} />
+
+		<DraftBadge draft={page.data.draft} />
+
+		<ul class="shelf">
+			{
+				shelf.map((item) => (
+					<li>
+						<div class="meta">
+							<h3>{item.title}</h3>
+							<p class="author">{item.author}</p>
+						</div>
+						<p class="note">{item.note}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</BaseLayout>
+
+<style>
+	.reading {
+		padding-bottom: clamp(3rem, 8vw, 6rem);
+	}
+
+	.shelf {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--rule);
+	}
+
+	.shelf > li {
+		display: grid;
+		gap: 0.5rem 2rem;
+		padding-block: 1.5rem;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.meta h3 {
+		font-family: var(--font-sans);
+		font-size: var(--text-base);
+		font-weight: 600;
+		letter-spacing: 0;
+	}
+
+	.author {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--fg-faint);
+		margin-top: 0.2rem;
+	}
+
+	.note {
+		color: var(--fg-muted);
+		max-width: 52ch;
+	}
+
+	@media (min-width: 52em) {
+		.shelf > li {
+			grid-template-columns: 18rem 1fr;
+			align-items: baseline;
+		}
+	}
+</style>

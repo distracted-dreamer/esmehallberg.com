@@ -9,11 +9,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "sync:resume": "bun scripts/sync-resume.ts",
+    "check:resume": "bun scripts/sync-resume.ts --check",
+    "resume:keys": "bun scripts/resume-keys.ts"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.4",
+    "astro": "^7.2.10",
+    "astro-og-canvas": "^0.13.3",
     "tailwindcss": "^4.3.3"
   }
 }
