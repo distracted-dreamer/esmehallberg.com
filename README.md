@@ -52,5 +52,5 @@ Cloudflare Pages builds this repo from the `main` branch. Each push runs `pnpm b
 
 ## Notes
 
-- Build scripts for native dependencies are allowlisted in `pnpm-workspace.yaml`. pnpm skips them by default, and `esbuild` and `workerd` need theirs to fetch platform binaries.
+- Dependency build scripts are enabled in `pnpm-workspace.yaml` (`dangerouslyAllowAllBuilds: true`). pnpm skips them by default, and the deploy toolchain (`workerd`, `esbuild`) needs them to fetch platform binaries.
 - `dist/`, `node_modules/`, and `.astro/` are generated and not tracked.

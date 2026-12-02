@@ -7,7 +7,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 ### Added
 
 - GitHub Actions CI (`.github/workflows/ci.yml`) that runs install and build on pushes and pull requests to `main`.
-- `pnpm-workspace.yaml` listing the dependencies allowed to run build scripts (`esbuild`, `workerd`, `sharp`).
+- `pnpm-workspace.yaml` enabling dependency build scripts (`dangerouslyAllowAllBuilds: true`) so the deploy toolchain (`workerd`, `esbuild`) can fetch its binaries.
 
 ### Changed
 
