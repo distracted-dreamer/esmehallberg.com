@@ -6,7 +6,7 @@
     },
     "basics": {
         "name": "Esmé Hallberg",
-        "label": "Software Engineer — Platform, Integration & Applied Research",
+        "label": "Software Engineer: Platform, Integration & Applied Research",
         "image": "https://gravatar.com/avatar/d14d1f7bf9a73beb5414fa3cd69f39395f32e322b199d4813c5b79166d21df70?size=512",
         "summary": "Software engineer with 5+ years building modular platform software, reusable APIs, and hardware-integrated systems. Combines React/TypeScript and .NET service development with hands-on hardware integration and applied HCI research to improve scientific, engineering, and industrial tools.",
         "email": "esmekelley.elephant491@passmail.net",
@@ -79,7 +79,7 @@
             "startDate": "2020-05-01",
             "endDate": "2022-09-01",
             "courses": [
-                "Thesis: Evaluation of MolCog Software and NUPACK Integration — integrated NUPACK into a 3D molecular-design interface and led a 48-participant comparative study of productivity, errors, learning, and user experience"
+                "Thesis: Evaluation of MolCog Software and NUPACK Integration. Integrated NUPACK into a 3D molecular-design interface and led a 48-participant comparative study of productivity, errors, learning, and user experience"
             ]
         },
         {
@@ -97,7 +97,7 @@
             "highlights": [
                 "Create digital workflows for CRDP material scientists and application engineers, including sample tracking, lineage visualization, and spreadsheet-to-GEMD transformation and validation",
                 "Contribute React and TypeScript interfaces to R&D Central, a centralized monorepo for literature and document-analysis retrieval-augmented generation (RAG) applications and project file and metadata management",
-                "Coordinate multi-service data flows in R&D Central — one application orchestrates four backend APIs to transform engineer input into standard GEMD through an LLM-driven pipeline",
+                "Coordinate multi-service data flows in R&D Central across four backend APIs that transform engineer input into standard GEMD through an LLM pipeline",
                 "Established an accessible shared React component library with Figma design foundations, Storybook documentation, production components, and frontend standards; 3+ CRDP teams are testing early adoption",
                 "Deliver tested frontend applications and reusable platform capabilities with React, TypeScript, Tailwind CSS, Vite, Playwright, GitHub Actions, and GitHub Copilot"
             ],
@@ -450,7 +450,7 @@
             "publisher": "Iowa State University Virtual Reality Applications Center",
             "releaseDate": "2017-08-01",
             "url": "https://www.vrac.iastate.edu/wp-content/uploads/reu2017/CooLSLiCE_Paper.docx",
-            "summary": "Examines web and augmented-reality versions of a cyberlearning tool, evaluating how dynamic learning elements affect usability, motivation, and engineering students’ learning performance."
+            "summary": "Examines web and augmented-reality versions of a cyberlearning tool, evaluating how dynamic learning elements affect usability, motivation, and engineering students' learning performance."
         },
         {
             "name": "Web Design with Accessibility in Mind",
