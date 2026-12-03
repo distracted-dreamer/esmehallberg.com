@@ -2,6 +2,7 @@
 eyebrow: Colophon
 title: How this site is built
 lede: A short record of the decisions behind the site, the ones that are easy to make and hard to explain later.
+draft: true
 ---
 
 ## Why it looks like this
