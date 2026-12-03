@@ -17,6 +17,11 @@
         },
         "profiles": [
             {
+                "username": "esmehallberg.com",
+                "url": "https://esmehallberg.com",
+                "network": "website"
+            },
+            {
                 "username": "distracted-dreamer",
                 "url": "https://github.com/distracted-dreamer",
                 "network": "github"
