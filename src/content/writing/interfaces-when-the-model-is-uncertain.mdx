@@ -6,7 +6,7 @@ tags:
   - human-AI interaction
   - RAG
   - interface design
-draft: true # unreviewed, dev-only until approved
+draft: false
 ---
 
 import Sidenote from "../../components/Sidenote.astro";
@@ -15,13 +15,13 @@ Most interfaces I've built had a simple contract: the user does a thing, the sof
 
 ## Legibility over confidence
 
-The temptation with AI features is to present output as if it were certain: a clean answer, a confident summary. But a clean surface over an uncertain system teaches users the wrong lesson: that they can stop checking. The first time it's wrong, the cost is their trust in the whole tool.
+The temptation with AI features is to present output as if it were certain: a clean answer, a confident summary. But a smooth surface over an uncertain system teaches users the wrong lesson: that they can stop checking. The first time it's wrong, the cost is their trust in the whole tool.
 
 Better to show the seams. Where did this come from? What was retrieved, and what was generated? What's missing?
 
 ## Distinguish retrieval from generation
 
-In R&D Central, one of the things that mattered most was making it obvious which parts of a result were *pulled from a source* and which were *written by a model*. Those two things deserve different levels of trust, and an interface that blurs them is misleading the user.
+In R&D Assistant, what mattered most was making it obvious which parts of a result were *pulled from a source* and which were *written by a model*. Those two things deserve different levels of trust, and an interface that blurs them is misleading the user.
 
 Designing for that distinction means thinking about citation, provenance, and the visual weight of generated text, not only the happy path where the answer is right.
 
@@ -31,4 +31,4 @@ With deterministic software, the empty state is an edge case. With probabilistic
 
 ## The open question
 
-I don't think we've landed on the right interaction vocabulary for uncertainty yet. Progress bars, confidence scores, and "AI is thinking…" are all approximations of a thing we can feel but haven't named. That gap is the most interesting design problem I know right now, and it's why the HCI background still pays off.
+I don't think we've landed on the right interaction vocabulary for uncertainty yet. Progress bars, confidence scores, and "AI is thinking..." are all approximations of a thing we can feel but haven't named. That gap is the most interesting design problem I know right now, and it's why the HCI background still pays off.

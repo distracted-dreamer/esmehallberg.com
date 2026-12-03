@@ -10,7 +10,7 @@ tags:
 draft: true # unreviewed, dev-only until approved
 ---
 
-I came to software engineering through human-computer interaction research. For a while I thought that was a detour. Now I think it's the most transferable thing I know, because internal tools are where good interface design is scarcest, and where it matters most.
+I came to software engineering through human-computer interaction research. For a while I thought that was a detour. Now I think it's the most transferable thing I know: internal tools are where good interface design is scarcest, and where it matters most.
 
 ## The user is an expert, which is not an excuse
 
