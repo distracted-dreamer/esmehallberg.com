@@ -35,6 +35,7 @@
 ## Later / ideas
 
 - **Photography** — `work` frontmatter already accepts optional `img` / `img_alt`.
+- **Visual timeline of my path** — a timeline (work + education + projects) rendered from `src/resume.json` so it stays in sync with the résumé. Parked 2026-12-02.
 - **Delete `src/pages/styleguide.astro`** — the dev design board, once fully settled.
 - **Curate `/reading` and `/uses`** — the current entries are starter lists.
 - **More identity** — a sign-off per essay, a small "currently reading" list, or a real artifact (a sketch/whiteboard photo) once photography is in.
@@ -44,3 +45,41 @@
 The résumé source repo is private, but the build never touches it — the site
 reads the committed `src/resume.json`. To catch drift, add `bun run check:resume`
 as a CI step (it fails if `src/resume.json` is stale).
+
+## Divergent `origin/main`: infra to port later
+
+Local and `origin/main` forked from the same scaffold (`68d94f9`). Local holds the
+redesign (`81bce97`, committed); `origin/main` is 11 commits ahead on **infra only**
+and still carries the old pages. Nothing is lost, so the commits below can be
+cherry-picked or merged when convenient.
+
+Files that exist only on `origin/main`: `.github/workflows/ci.yml`, `CHANGELOG.md`,
+`pnpm-lock.yaml`, `pnpm-workspace.yaml`.
+
+Commits on `origin/main` not in local (newest first):
+
+- `af4053e` Document build-script flag as a known issue; TODO switch to Pages
+- `eb1d809` Allow dependency build scripts (fixes Cloudflare `ERR_PNPM_IGNORED_BUILDS`)
+- `eccb1a3` Add project README and CHANGELOG
+- `ba7fbf2` Add CI workflow for building the project
+- `2153add` Add pnpm build-script allowlist so esbuild/workerd can run at install
+- `396ff4a` Regenerate pnpm lockfile with `packageManager` field
+- `ba7850a` Switch package manager from bun to pnpm
+- `58bddae` Update contact email
+- `44c0fc1` Sync resume: stronger FIRST Robotics mentor entry
+- `10c4af4` Sync resume: remove em dashes / AI-tell punctuation
+- `c0666dd` Sync resume content: new name, broadened summary, hardware-integration, Bechtel digital-twin project
+
+Likely worth porting later:
+
+- **pnpm migration**: `packageManager: pnpm@12.15.0` plus `pnpm-lock.yaml` and
+  `pnpm-workspace.yaml`. Local still uses bun; decide which to standardize on.
+- **CI workflow** (`.github/workflows/ci.yml`): adapt to also run the `check:resume`
+  step noted above.
+- **CHANGELOG.md**: start keeping a running changelog.
+- **Resume content syncs**: `origin/main` has its own `src/resume.json` edits (new
+  name, broader summary, Bechtel digital-twin project). Local took a different path
+  (human-AI framing). Re-run `bun run sync:resume` from the résumé repo so
+  `resume.json` keeps a single source of truth.
+
+Compare anytime with: `git fetch origin && git log --oneline HEAD..origin/main`.
