@@ -128,8 +128,18 @@ const github = profiles.find((p) => p.network.toLowerCase() === "github");
 	.home {
 		display: flex;
 		flex-direction: column;
-		gap: clamp(3rem, 8vw, 6rem);
 		padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 6rem);
+	}
+
+	.home > * + * {
+		margin-top: clamp(3rem, 8vw, 6rem);
+	}
+
+	/* The "Currently" strip reads as a tight divider band, so it sits closer to
+	   its rules than a full section break. */
+	.home > .currently,
+	.home > .currently + * {
+		margin-top: clamp(1.25rem, 3vw, 2rem);
 	}
 
 	.intro h1 {
