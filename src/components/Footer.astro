@@ -1,7 +1,9 @@
 ---
 import { FOOTER_LINKS, SITE, SOCIALS } from "../config";
+import { visibleLinks } from "../lib/nav";
 
 const year = new Date().getFullYear();
+const footerLinks = await visibleLinks(FOOTER_LINKS);
 ---
 
 <footer class="site-footer">
@@ -11,13 +13,15 @@ const year = new Date().getFullYear();
 				<span>© {year} {SITE.name}</span>
 				<span class="dot" aria-hidden="true">·</span>
 				<span>Built with {SITE.builtWith}</span>
+				<span class="dot" aria-hidden="true">·</span>
+				<span class="version">v{SITE.version}</span>
 			</p>
 			<p class="signoff">{SITE.signOff}</p>
 		</div>
 		<nav class="right" aria-label="Footer">
 			<ul class="footer-links">
 				{
-					FOOTER_LINKS.map((l) => (
+					footerLinks.map((l) => (
 						<li>
 							<a href={l.href}>{l.label}</a>
 						</li>
@@ -75,6 +79,10 @@ const year = new Date().getFullYear();
 
 	.dot {
 		opacity: 0.5;
+	}
+
+	.version {
+		font-variant-numeric: tabular-nums;
 	}
 
 	.right {

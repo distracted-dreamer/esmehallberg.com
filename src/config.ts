@@ -1,3 +1,5 @@
+import pkg from "../package.json" with { type: "json" };
+
 import site from "./data/site.json" with { type: "json" };
 import { ROUTES } from "./routes";
 import { basics, email } from "./variables";
@@ -23,6 +25,7 @@ export const SITE = {
 	url: "https://esmehallberg.com",
 	title: `${basics.name} · ${basics.label}`,
 	description: basics.summary,
+	version: pkg.version,
 	feedPath: ROUTES.rss.href(),
 	builtWith: site.builtWith,
 	signOff: site.signOff,
@@ -30,11 +33,13 @@ export const SITE = {
 
 export const NAV = (site.nav as NavItem[]).map((n) => ({
 	label: n.label,
+	route: n.route,
 	href: routeHref(n.route),
 }));
 
 export const FOOTER_LINKS = (site.footer as NavItem[]).map((f) => ({
 	label: f.label,
+	route: f.route,
 	href: routeHref(f.route),
 }));
 

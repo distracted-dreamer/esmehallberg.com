@@ -1,7 +1,10 @@
 ---
 import { NAV, SITE } from "../config";
+import { visibleLinks } from "../lib/nav";
 import Monogram from "./Monogram.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+
+const navItems = await visibleLinks(NAV);
 
 const current = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isCurrent = (href: string) => {
@@ -20,7 +23,7 @@ const isCurrent = (href: string) => {
 		<nav aria-label="Primary">
 			<ul class="nav-links">
 				{
-					NAV.map((item) => (
+					navItems.map((item) => (
 						<li>
 							<a
 								href={item.href}
