@@ -8,15 +8,15 @@ draft: true # unreviewed, dev-only until approved
 
 ## The problem
 
-Molecular design tools often split the work across a conventional 2D interface and separate analysis software. That forces researchers to hold spatial relationships in their head while they switch tools. It is a context switch that's easy to underestimate until you watch someone do it.
+Molecular design tools often split the work across a conventional 2D interface and separate analysis software. That forces researchers to hold spatial relationships in their head while they move between tools. The cost is easy to underestimate until you watch someone do it.
 
 ## Approach
 
 For my master's thesis I integrated NUPACK, a DNA-origami analysis package, directly into MolCog, an immersive 3D molecular-design interface, then put the result to the test:
 
 - **Built the integration.** NUPACK analysis surfaced inside the design environment rather than in a separate window.
-- **Designed a between-subjects study** with 48 participants comparing the integrated 3D workflow against a conventional 2D tool suite.
-- **Measured** productivity, errors, conceptual learning, and user experience.
+- **Designed the study.** A between-subjects comparison of 48 participants, pitting the integrated 3D workflow against a conventional 2D tool suite.
+- **Measured the outcome.** Productivity, errors, conceptual learning, and user experience.
 
 ## Outcome
 
@@ -24,4 +24,4 @@ The integrated 3D workflow showed promise for productivity and learning, while a
 
 ## What I'd carry forward
 
-This project is where research and interface craft stopped being separate things for me. A good study tells you *what* to build; a good interface is how you find out whether it helps.
+This project is where research and interface craft stopped being separate things for me. The study said what to build; the interface was how I found out whether it helped.

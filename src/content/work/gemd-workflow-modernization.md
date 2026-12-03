@@ -3,6 +3,7 @@
 # résumé item is a role; dates and org still come from the résumé.
 resumeRef: work/3m-advanced-research-engineer-2022-08
 title: Modernizing a GEMD materials-tracking workflow
+summary: Directed a five-developer team modernizing GEMD-based materials and process tracking for adhesives application engineers.
 tags:
   - Data modeling
   - GEMD
@@ -14,7 +15,7 @@ draft: true # unreviewed, dev-only until approved
 
 ## The problem
 
-Adhesives application engineers in South Korea tracked materials and processes through tools that had accumulated years of workarounds. The data model was rigid, the workflow fought the science, and the interface assumed the user already knew where everything lived.
+Adhesives application engineers in Asia tracked materials and processes through tools that had accumulated years of workarounds. The data model was rigid, the workflow fought the science, and the interface assumed the user already knew where everything lived.
 
 ## Approach
 
@@ -22,7 +23,7 @@ I directed a five-developer team through a modernization initiative, owning both
 
 - **Ran discovery with the people who used it.** Feedback sessions surfaced where the workflow diverged from the data model.
 - **Owned the backlog.** Sprint planning, refinement, stakeholder coordination, and the day-to-day product and UX calls.
-- **Extended the GEMD schema** so materials and process information could be represented faithfully instead of forced into fields that didn't fit.
+- **Extended the GEMD schema.** Materials and process information could be represented faithfully, instead of being forced into fields that didn't fit.
 
 ## Outcome
 

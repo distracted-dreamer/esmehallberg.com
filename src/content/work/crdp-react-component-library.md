@@ -3,7 +3,7 @@
 # This file only injects the narrative and presentation.
 resumeRef: projects/crdp-react-component-library
 featured: true
-draft: true # unreviewed, dev-only until approved
+draft: false
 ---
 
 ## The problem
@@ -20,7 +20,7 @@ I started the library with architecture and standards before components:
 
 ## Outcome
 
-The library grew to 30+ production components with testing and CI support behind them, and multiple teams began adopting it for new work. More importantly, it gave engineers and designers a shared vocabulary for UI decisions, and that shared vocabulary is what speeds everything up.
+The library grew to 30+ production components backed by testing and CI, and teams across CRDP began adopting it for new work. More importantly, it gave engineers and designers a shared vocabulary for UI decisions. That shared vocabulary is what speeds everything up.
 
 ## What I'd carry forward
 
