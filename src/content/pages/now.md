@@ -12,7 +12,7 @@ Senior software engineer at 3M, building shared frontend platforms and design sy
 
 ## Mentoring
 
-Coaching the software subteam of FIRST Robotics Team 3100 through build season: Java and WPILib, modular architecture, and getting a group of students comfortable with Git, tests, and CI.
+Coaching the software subteam of FIRST Robotics [Team 3100](https://team3100.com/) through build season: Java and WPILib, modular architecture, and getting a group of students comfortable with Git, tests, and CI.
 
 ## Learning
 

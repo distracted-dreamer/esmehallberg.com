@@ -17,4 +17,4 @@ principles:
 
 My path ran through human-computer interaction and computer engineering: a master's thesis on evaluating 3D molecular-design software, then several years turning research workflows into shippable, accessible frontend platforms. I like the seam between research and product, where a study turns into a design system, or a design system turns into a team that moves faster.
 
-Outside of work I mentor a student software subteam on FIRST Robotics Team 3100, a good excuse to stay close to the fundamentals and to help the next group in.
+Outside of work I mentor a student software subteam on FIRST Robotics [Team 3100](https://team3100.com/), a good excuse to stay close to the fundamentals and to help the next group in.

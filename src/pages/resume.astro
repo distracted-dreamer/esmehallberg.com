@@ -144,17 +144,23 @@ const skills = ResumeJSON.skills;
 		<section>
 			<h2>Volunteer</h2>
 			{
-				volunteerChronological.map((v) => (
-					<article class="item">
-						<div class="item-head">
-							<h3>
-								{v.position} <span class="at">· {v.organization}</span>
-							</h3>
-							<p class="when">{period(v.startDate, v.endDate)}</p>
-						</div>
-						{v.summary && <p>{v.summary}</p>}
-					</article>
-				))
+				volunteerChronological.map((v) => {
+					const url = (v as { url?: string }).url;
+					return (
+						<article class="item">
+							<div class="item-head">
+								<h3>
+									{v.position}{" "}
+									<span class="at">
+										· {url ? <a href={url}>{v.organization}</a> : v.organization}
+									</span>
+								</h3>
+								<p class="when">{period(v.startDate, v.endDate)}</p>
+							</div>
+							{v.summary && <p>{v.summary}</p>}
+						</article>
+					);
+				})
 			}
 		</section>
 

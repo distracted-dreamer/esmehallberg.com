@@ -46,7 +46,7 @@ const github = profiles.find((p) => p.network.toLowerCase() === "github");
 					<p class="eyebrow" id="currently-h">
 						Currently
 					</p>
-					<p class="measure">{currently}</p>
+					<p class="measure" set:html={currently} />
 				</section>
 			)
 		}
